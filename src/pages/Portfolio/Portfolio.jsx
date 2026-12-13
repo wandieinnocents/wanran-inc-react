@@ -6,7 +6,7 @@ import PageHero from '../../components/layout/PageHero'
 import FilterTabs from '../../components/ui/FilterTabs'
 import Notice from '../../components/ui/Notice'
 import Reveal from '../../components/ui/Reveal'
-import ProjectCard from '../../components/cards/ProjectCard'
+import ProjectTile from '../../components/cards/ProjectTile'
 import CTASection from '../../components/sections/CTASection'
 import { portfolioCategories, projects } from '../../data/portfolio'
 
@@ -43,7 +43,7 @@ export default function Portfolio() {
         intro="Explore selected digital solutions, creative projects and technology implementations that demonstrate our commitment to quality, innovation and practical problem-solving."
       />
 
-      <section className="section bg-surface" aria-labelledby="portfolio-list">
+      <section className="section bg-white" aria-labelledby="portfolio-list">
         <div className="container-x">
           <h2 id="portfolio-list" className="sr-only">
             Projects
@@ -51,17 +51,17 @@ export default function Portfolio() {
           <FilterTabs label="Filter projects by category" options={options} value={active} onChange={onChange} />
           {projects.some((p) => p.isDemo) && (
             <Notice className="mt-6">
-              Projects marked “Demonstration project” are concepts that illustrate the type of work we deliver. They do not represent specific client engagements. Verified case studies will be published here.
+              Projects marked “Concept project” are concepts that illustrate the type of work we deliver. They do not represent specific client engagements. Verified case studies will be published here.
             </Notice>
           )}
           <p className="sr-only" aria-live="polite">
             {list.length} {list.length === 1 ? 'project' : 'projects'} shown
           </p>
           {list.length ? (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p, i) => (
-                <Reveal key={p.slug} delay={(i % 3) * 0.05}>
-                  <ProjectCard project={p} />
+                <Reveal key={p.slug} delay={(i % 3) * 0.07}>
+                  <ProjectTile project={p} />
                 </Reveal>
               ))}
             </div>

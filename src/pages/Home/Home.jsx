@@ -6,7 +6,6 @@ import Reveal from '../../components/ui/Reveal'
 import SectionHeading from '../../components/ui/SectionHeading'
 import HomeHero from '../../components/sections/HomeHero'
 import ServiceCard from '../../components/cards/ServiceCard'
-import WhyChooseUs from '../../components/sections/WhyChooseUs'
 import StatsSection from '../../components/sections/StatsSection'
 import ProcessTimeline from '../../components/sections/ProcessTimeline'
 import FeaturedProjects from '../../components/sections/FeaturedProjects'
@@ -92,7 +91,6 @@ export default function Home() {
       <HomeHero />
       <Introduction />
       <ServicesOverview />
-      <WhyChooseUs />
       <StatsSection />
       <ProcessTimeline />
       <FeaturedProjects />
