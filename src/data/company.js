@@ -32,10 +32,6 @@ export const company = {
   /** Production domain: set VITE_SITE_URL. Never invented here. */
   siteUrl: (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, ''),
 
-  map: {
-    query: 'Bweyogerere, Kampala, Uganda',
-  },
-
   /**
    * Official social profiles. Left empty on purpose: add verified links only.
    * Example: { name: 'LinkedIn', href: 'https://www.linkedin.com/company/…', icon: 'linkedin' }
@@ -46,6 +42,8 @@ export const company = {
     'To develop innovative, user-friendly and impactful technology solutions that empower businesses, organisations and individuals to achieve more through technology.',
   vision:
     'To become a leading technology and digital transformation company in Africa, recognised for delivering world-class solutions, innovation and professional technology training.',
+  qualityPromise:
+    'To deliver reliable, well-tested and user-friendly solutions, with honest communication and attention to detail from the first conversation to ongoing support.',
 }
 
 /** Company-provided statistics (Part 6.5). */

@@ -17,6 +17,8 @@ export const services = [
     secondaryAlt: 'Website analytics dashboard open on a laptop',
     offersImage: '/images/code-monitors.webp',
     offersAlt: 'Laptop displaying website code on a desk',
+    overviewImage: '/images/office-team.webp',
+    overviewAlt: 'Developers building websites at their desks in a bright office',
     layout: 'imageRight',
     summary:
       'Professional, responsive websites that communicate your brand, showcase your services and turn visitors into customers.',
@@ -93,6 +95,8 @@ export const services = [
     imageAlt: 'Software developers reviewing code together at a workstation',
     secondaryImage: '/images/dashboard.webp',
     secondaryAlt: 'Business analytics dashboard on a tablet screen',
+    overviewImage: '/images/code-screen.webp',
+    overviewAlt: 'Application source code open on a laptop',
     layout: 'imageLeft',
     summary:
       'Tailored business systems that automate processes, centralise data and support better decisions as you grow.',
@@ -174,6 +178,8 @@ export const services = [
     secondaryAlt: 'Developer working on a tablet device',
     offersImage: '/images/ui-wireframes.webp',
     offersAlt: 'Mobile app screens being wireframed on a tablet',
+    overviewImage: '/images/team-laptops.webp',
+    overviewAlt: 'Team working with laptops and phones around a shared table',
     layout: 'imageRight',
     summary:
       'Android, iOS and cross-platform applications that bring your services closer to customers with seamless experiences.',
@@ -243,6 +249,8 @@ export const services = [
     imageAlt: 'Designer sketching wireframes for user goals on paper',
     secondaryImage: '/images/ui-wireframes.webp',
     secondaryAlt: 'Interface wireframes being drawn on a tablet with a stylus',
+    overviewImage: '/images/business-meeting.webp',
+    overviewAlt: 'Team mapping out ideas with sticky notes on a wall',
     layout: 'imageLeft',
     summary:
       'Research-led interface and experience design that makes digital products intuitive, accessible and enjoyable to use.',
@@ -316,6 +324,8 @@ export const services = [
     secondaryAlt: 'Creative team planning a brand campaign with sticky notes',
     offersImage: '/images/ux-sticky-notes.webp',
     offersAlt: 'Designer sketching layouts with a pen',
+    overviewImage: '/images/ui-wireframes.webp',
+    overviewAlt: 'Designer sketching layouts on a tablet',
     layout: 'imageRight',
     summary:
       'Memorable brand identities and marketing materials that stay consistent across digital and print platforms.',
@@ -389,6 +399,8 @@ export const services = [
     imageAlt: 'Customer paying with a mobile phone at a modern retail counter',
     secondaryImage: '/images/analytics-laptop.webp',
     secondaryAlt: 'Sales analytics dashboard on a laptop',
+    overviewImage: '/images/mobile-app.webp',
+    overviewAlt: 'Hand holding a smartphone with an app open',
     layout: 'imageLeft',
     summary:
       'Secure online stores with product, order, payment and delivery management that let you sell beyond physical locations.',
@@ -457,6 +469,8 @@ export const services = [
     portfolioCategory: null,
     image: '/images/server-room.webp',
     imageAlt: 'Rows of networked servers in a data centre',
+    overviewImage: '/images/circuit-board.webp',
+    overviewAlt: 'Close-up of a computer circuit board',
     layout: 'custom',
     summary:
       'Affordable domain registration, hosting, SSL and professional email to keep your business online and connected.',
@@ -490,6 +504,8 @@ export const services = [
     secondaryAlt: 'Technology strategy presentation to a team in a modern office',
     offersImage: '/images/presentation.webp',
     offersAlt: 'Team in a meeting room reviewing a technology presentation',
+    overviewImage: '/images/workspace.webp',
+    overviewAlt: 'Large open-plan office with staff working at computers',
     layout: 'imageRight',
     summary:
       'Practical technology strategy, systems evaluation and digital transformation advice aligned with your objectives.',
@@ -560,6 +576,8 @@ export const services = [
     imageAlt: 'Learners attending a technology training session in a classroom',
     secondaryImage: '/images/team-collaboration.webp',
     secondaryAlt: 'Learners collaborating on laptops during a practical session',
+    overviewImage: '/images/learning.webp',
+    overviewAlt: 'Learner taking notes at a wooden desk',
     layout: 'imageLeft',
     summary:
       'Practical, mentor-led programmes that build relevant digital skills for individuals, students, startups and organisations.',
@@ -624,3 +642,11 @@ export const services = [
 
 export const getService = (slug) => services.find((s) => s.slug === slug)
 export const servicePath = (slug) => `/services/${slug}`
+
+/** Short title for use mid-sentence: lower case, but acronyms (UI/UX, ICT) keep their capitals. */
+export const serviceNameInline = (service) =>
+  service.shortTitle
+    .split(' ')
+    .map((w) => (w === w.toUpperCase() ? w : w.toLowerCase()))
+    .join(' ')
+    .replaceAll('-', '-\u2060') // word joiner: stops "e-commerce" breaking across lines

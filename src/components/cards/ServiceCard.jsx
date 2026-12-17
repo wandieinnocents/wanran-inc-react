@@ -24,10 +24,11 @@ const themes = {
   },
 }
 
+/** Phones get a compact row (icon beside the text); larger screens a full card. */
 export default function ServiceCard({ service, dark = false }) {
   const t = themes[dark ? 'dark' : 'light']
   return (
-    <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-7 ring-1 transition-all duration-300 hover:-translate-y-1 sm:p-8 ${t.card}`}>
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-5 ring-1 max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:gap-x-4 transition-all duration-300 hover:-translate-y-1 sm:p-8 ${t.card}`}>
       {/* Accent line revealed on hover */}
       <span
         className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand-500 to-accent-400 transition-transform duration-500 group-hover:scale-x-100"
@@ -39,17 +40,17 @@ export default function ServiceCard({ service, dark = false }) {
           aria-hidden="true"
         />
       )}
-      <div className="relative flex items-start justify-between gap-4">
-        <span className={`grid size-14 place-items-center rounded-2xl transition-all duration-300 ${t.icon}`}>
+      <div className="relative flex items-start justify-between gap-4 max-sm:row-span-3">
+        <span className={`grid size-12 place-items-center rounded-xl sm:size-14 sm:rounded-2xl transition-all duration-300 ${t.icon}`}>
           <Icon name={service.icon} className="size-6" />
         </span>
-        <span className={`grid size-10 place-items-center rounded-full ring-1 transition-all duration-300 ${t.arrow}`} aria-hidden="true">
+        <span className={`hidden size-10 place-items-center rounded-full ring-1 sm:grid transition-all duration-300 ${t.arrow}`} aria-hidden="true">
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
         </span>
       </div>
-      <h3 className={`relative mt-7 text-xl leading-snug font-bold ${t.title}`}>{service.title}</h3>
-      <p className={`relative mt-3 flex-1 leading-relaxed ${t.text}`}>{service.summary}</p>
-      <div className={`mt-6 border-t pt-5 ${t.divider}`}>
+      <h3 className={`relative text-lg leading-snug sm:mt-7 sm:text-xl font-bold ${t.title}`}>{service.title}</h3>
+      <p className={`relative mt-1.5 flex-1 text-[0.9375rem] leading-relaxed sm:mt-3 sm:text-base ${t.text}`}>{service.summary}</p>
+      <div className={`mt-2 sm:mt-6 sm:border-t sm:pt-5 ${t.divider}`}>
         <Link
           to={servicePath(service.slug)}
           className={`text-sm font-semibold transition-colors after:absolute after:inset-0 after:rounded-3xl ${t.link}`}

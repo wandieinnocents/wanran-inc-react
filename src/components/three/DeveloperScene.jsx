@@ -124,6 +124,7 @@ function createCodeScreen({ title, lines }, { w = 512, h = 320, size = 17, speed
         last = key
         draw(Math.min(chars, total), !blink)
       }
+      return Math.min(chars, total) // characters typed so far
     },
     dispose() {
       texture.dispose()
@@ -602,7 +603,7 @@ function buildScene(screens) {
   stand.position.set(-0.4, 0.975, -0.2)
   root.add(stand)
 
-  // Chair + avatar (spin together around the chair post)
+  // Chair + avatar
   const PIVOT_Z = 0.36
   const seat = new THREE.Group()
   seat.position.set(0.02, 0, PIVOT_Z)
@@ -702,18 +703,32 @@ function buildScene(screens) {
     head.add(hoop)
   })
 
-  // Arms: shoulder -> elbow -> hand, hands animated for typing
+  // Arms: shoulder -> elbow -> wrist, with hands resting over the keyboard
   const arms = [-1, 1].map((s) => {
     const shoulder = V(s * 0.2, 1.06, 0.06)
-    const elbow = V(s * 0.25, 0.86, -0.13)
-    const hand = V(s * 0.1, 0.953, -0.415) // lands at keyboard height after BODY_SCALE
+    const elbow = V(s * 0.27, 0.93, -0.12)
+    const wrist = V(s * 0.1, 0.975, -0.35)
     const upper = limb(shoulder, elbow, 0.055, hoodie)
-    const fore = limb(elbow, hand, 0.048, hoodie)
-    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 12), skin)
-    palm.scale.set(1, 0.6, 1.3)
-    palm.position.copy(hand)
-    body.add(upper, fore, palm)
-    return { s, shoulder, elbow, hand, fore, palm }
+    const fore = limb(elbow, wrist.clone().lerp(elbow, 0.2), 0.043, hoodie)
+
+    const hand = new THREE.Group()
+    hand.position.copy(wrist)
+    hand.rotation.y = s * 0.12
+    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), skin)
+    palm.scale.set(0.95, 0.5, 1.25)
+    palm.position.z = -0.02
+    hand.add(palm)
+    // Each finger hangs from its knuckle, so rotating it presses a key
+    const fingers = [-1.5, -0.5, 0.5, 1.5].map((n) => {
+      const finger = new THREE.Group()
+      finger.position.set(n * 0.02, 0.004, -0.055 + Math.abs(n) * 0.005)
+      finger.add(limb(V(0, 0, 0), V(0, 0.004, -0.028), 0.0105, skin), limb(V(0, 0.004, -0.028), V(0, -0.016, -0.052), 0.0095, skin))
+      hand.add(finger)
+      return finger
+    })
+    hand.add(limb(V(-s * 0.032, -0.002, -0.015), V(-s * 0.05, -0.012, -0.05), 0.011, skin))
+    body.add(upper, fore, hand)
+    return { s, elbow, wrist, fore, hand, fingers, taps: [0, 0, 0, 0], shift: 0 }
   })
 
   // Legs
@@ -740,6 +755,9 @@ function buildScene(screens) {
 /* ------------------------------------------------------------------ */
 /* React component                                                     */
 /* ------------------------------------------------------------------ */
+/** Turn of the whole set on its platform. The scene holds this angle; only the developer and screens move. */
+const VIEW_ANGLE = -1.31
+
 export default function DeveloperScene({ reduceMotion = false, onError }) {
   const mountRef = useRef(null)
   const [ready, setReady] = useState(false)
@@ -769,18 +787,19 @@ export default function DeveloperScene({ reduceMotion = false, onError }) {
     const target = new THREE.Vector3(0.15, 0.36, -0.2)
 
     const screens = {
-      code: createCodeScreen(SNIPPETS.code, { speed: 20 }),
+      code: createCodeScreen(SNIPPETS.code, { speed: 13 }),
       dashboard: createDashboardScreen(),
       laptop: createCodeScreen(SNIPPETS.laptop, { w: 384, h: 240, size: 18, speed: 12, offset: 1.5 }),
       phone: createPhoneScreen(),
     }
     const { root, head, torso, arms, braid } = buildScene(screens)
-    // Turntable: rotate around the platform centre, not the world origin
-    const turntable = new THREE.Group()
-    turntable.position.set(0.15, 0, -0.2)
+    // Fixed three-quarter view from behind her right shoulder
+    const stage = new THREE.Group()
+    stage.position.set(0.15, 0, -0.2)
+    stage.rotation.y = VIEW_ANGLE
     root.position.set(-0.15, 0, 0.2)
-    turntable.add(root)
-    scene.add(turntable)
+    stage.add(root)
+    scene.add(stage)
     const codeFlow = createCodeFlow()
     root.add(codeFlow.group)
     if (reduceMotion) codeFlow.group.visible = false
@@ -808,8 +827,10 @@ export default function DeveloperScene({ reduceMotion = false, onError }) {
     rim.position.set(1.6, 1.6, 1.4)
     scene.add(rim)
 
-    // Camera placement (front-left, looking over the developer's shoulder)
-    const camBase = new THREE.Vector3(-0.62, 0.5, 0.6).normalize().multiplyScalar(6.3).add(target)
+    // Camera placement (static)
+    const camPosition = new THREE.Vector3(-0.62, 0.5, 0.6).normalize().multiplyScalar(6.3).add(target)
+    camera.position.copy(camPosition)
+    camera.lookAt(target)
 
     const resize = () => {
       const w = mount.clientWidth
@@ -827,42 +848,47 @@ export default function DeveloperScene({ reduceMotion = false, onError }) {
     ro.observe(mount)
     resize()
 
-    // Interaction
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
-    const onMove = (e) => {
-      const r = mount.getBoundingClientRect()
-      pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2
-      pointer.ty = ((e.clientY - r.top) / r.height - 0.5) * 2
-    }
-    const onLeave = () => {
-      pointer.tx = 0
-      pointer.ty = 0
-    }
-    mount.addEventListener('pointermove', onMove)
-    mount.addEventListener('pointerleave', onLeave)
-
     // Loop (paused when off-screen or tab hidden)
     const clock = new THREE.Clock()
     let visible = true
     let raf = 0
     let shown = false
-    const tmpHand = new THREE.Vector3()
+    const cuff = new THREE.Vector3()
+    let typed = 0
+    let lastTime = 0
 
     const frame = () => {
       raf = 0
       const t = clock.getElapsedTime()
       const animate = !reduceMotion
 
-      Object.values(screens).forEach((s) => s.update(t, animate))
+      const chars = screens.code.update(t, animate)
+      screens.dashboard.update(t, animate)
+      screens.laptop.update(t, animate)
+      screens.phone.update(t, animate)
 
       if (animate) {
-        // typing hands
-        arms.forEach(({ s, elbow, hand, fore, palm }, i) => {
-          // sharp, slightly irregular key taps; hands drift across the keyboard
-          const tap = Math.pow(Math.max(0, Math.sin(t * 19 + i * Math.PI + Math.sin(t * 2.7 + i) * 2)), 3)
-          tmpHand.set(hand.x + Math.sin(t * 1.1 + i * 2) * 0.04 * s, hand.y + tap * 0.032, hand.z + Math.cos(t * 1.7 + i) * 0.02)
-          setLimb(fore, elbow, tmpHand)
-          palm.position.copy(tmpHand)
+        const dt = Math.min(t - lastTime, 0.1)
+        lastTime = t
+        // Every character that lands on the code screen is one key press
+        if (chars > typed) {
+          const arm = arms[Math.random() < 0.8 ? chars % 2 : (chars + 1) % 2]
+          arm.taps[Math.floor(Math.random() * 4)] = 1
+          arm.shift = (Math.random() - 0.5) * 0.05
+        }
+        typed = chars
+        arms.forEach(({ elbow, wrist, fore, hand, fingers, taps, shift }) => {
+          let press = 0
+          fingers.forEach((finger, i) => {
+            taps[i] = Math.max(0, taps[i] - dt * 6)
+            const down = Math.sin(taps[i] * Math.PI)
+            finger.rotation.x = 0.22 - down * 0.6
+            press = Math.max(press, down)
+          })
+          // the hand slides towards the next key and dips with each press
+          hand.position.x += (wrist.x + shift - hand.position.x) * Math.min(1, dt * 9)
+          hand.position.y = wrist.y + 0.006 - press * 0.012
+          setLimb(fore, elbow, cuff.copy(hand.position).lerp(elbow, 0.2))
         })
         codeFlow.update(t)
         head.rotation.x = Math.sin(t * 1.3) * 0.05 + 0.08
@@ -872,16 +898,7 @@ export default function DeveloperScene({ reduceMotion = false, onError }) {
         head.rotation.y = Math.sin(t * 0.6) * 0.12
         torso.scale.y = 1 + Math.sin(t * 2) * 0.012
 
-        // slow continuous turn (one revolution ~45s) + subtle pointer parallax
-        pointer.x += (pointer.tx - pointer.x) * 0.05
-        pointer.y += (pointer.ty - pointer.y) * 0.05
-        turntable.rotation.y = t * ((Math.PI * 2) / 45) + pointer.x * 0.12
-        camera.position.copy(camBase)
-        camera.position.y += pointer.y * -0.4
-      } else {
-        camera.position.copy(camBase)
       }
-      camera.lookAt(target)
       renderer.render(scene, camera)
       if (!shown) {
         shown = true
@@ -907,8 +924,6 @@ export default function DeveloperScene({ reduceMotion = false, onError }) {
       io.disconnect()
       ro.disconnect()
       document.removeEventListener('visibilitychange', onVis)
-      mount.removeEventListener('pointermove', onMove)
-      mount.removeEventListener('pointerleave', onLeave)
       Object.values(screens).forEach((s) => s.dispose())
       codeFlow.dispose()
       scene.traverse((o) => {

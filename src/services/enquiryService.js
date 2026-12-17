@@ -57,7 +57,7 @@ export function submitQuote(values) {
     subject: 'Quotation',
     message: [
       values.company && `Organisation: ${values.company}`,
-      `Service required: ${values.service}`,
+      `Services required: ${values.service.join(', ')}`,
       values.budget && `Estimated budget: ${values.budget}`,
       values.timeline && `Timeline: ${values.timeline}`,
       '',

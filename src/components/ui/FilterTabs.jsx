@@ -1,7 +1,7 @@
 /** Accessible filter pills (toggle buttons with aria-pressed). */
 export default function FilterTabs({ options, value, onChange, label }) {
   return (
-    <div role="group" aria-label={label} className="-mx-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
+    <div role="group" aria-label={label} className="-mx-5 overflow-x-auto px-5 pt-px pb-2 sm:mx-0 sm:overflow-visible sm:px-0">
       <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
         {options.map((o) => {
           const active = value === o.value

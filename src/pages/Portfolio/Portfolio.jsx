@@ -1,11 +1,12 @@
 import { useSearchParams } from 'react-router-dom'
-import { FolderSearch } from 'lucide-react'
+import { ArrowRight, FolderSearch } from 'lucide-react'
 import Seo from '../../seo/Seo'
 import { breadcrumbLd } from '../../seo/jsonLd'
 import PageHero from '../../components/layout/PageHero'
+import Button from '../../components/ui/Button'
 import FilterTabs from '../../components/ui/FilterTabs'
-import Notice from '../../components/ui/Notice'
 import Reveal from '../../components/ui/Reveal'
+import WhatsAppButton from '../../components/ui/WhatsAppButton'
 import ProjectTile from '../../components/cards/ProjectTile'
 import CTASection from '../../components/sections/CTASection'
 import { portfolioCategories, projects } from '../../data/portfolio'
@@ -41,7 +42,16 @@ export default function Portfolio() {
         eyebrow="Portfolio"
         title="Our Work. Our Expertise. Our Impact."
         intro="Explore selected digital solutions, creative projects and technology implementations that demonstrate our commitment to quality, innovation and practical problem-solving."
-      />
+        image="/images/team-laptops.webp"
+        imageAlt="Team working with laptops and phones around a shared table"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button to="/request-quote" size="lg">
+            Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+          <WhatsAppButton size="lg" label="Discuss on WhatsApp" />
+        </div>
+      </PageHero>
 
       <section className="section bg-white" aria-labelledby="portfolio-list">
         <div className="container-x">
@@ -49,11 +59,6 @@ export default function Portfolio() {
             Projects
           </h2>
           <FilterTabs label="Filter projects by category" options={options} value={active} onChange={onChange} />
-          {projects.some((p) => p.isDemo) && (
-            <Notice className="mt-6">
-              Projects marked “Concept project” are concepts that illustrate the type of work we deliver. They do not represent specific client engagements. Verified case studies will be published here.
-            </Notice>
-          )}
           <p className="sr-only" aria-live="polite">
             {list.length} {list.length === 1 ? 'project' : 'projects'} shown
           </p>

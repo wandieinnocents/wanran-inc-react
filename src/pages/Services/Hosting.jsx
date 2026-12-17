@@ -1,16 +1,16 @@
-import { ArrowDown, Check, HardDrive, Lock, ShieldCheck, Star } from 'lucide-react'
+import { ArrowDown, Check, HardDrive, Lock, Star } from 'lucide-react'
 import Seo from '../../seo/Seo'
 import { breadcrumbLd, serviceLd } from '../../seo/jsonLd'
 import PageHero from '../../components/layout/PageHero'
-import Accordion from '../../components/ui/Accordion'
 import Button from '../../components/ui/Button'
-import Icon from '../../components/ui/Icon'
 import Reveal from '../../components/ui/Reveal'
 import SectionHeading from '../../components/ui/SectionHeading'
 import WhatsAppButton from '../../components/ui/WhatsAppButton'
+import BenefitsSection from '../../components/sections/BenefitsSection'
+import ServiceOverview from '../../components/sections/ServiceOverview'
 import CTASection from '../../components/sections/CTASection'
 import { WhatsAppIcon } from '../../components/ui/BrandIcons'
-import { domainPrices, hostingBenefits, hostingFaqs, hostingFeatures, hostingPlans, sslCertificate } from '../../data/hosting'
+import { domainPrices, hostingBenefits, hostingFeatures, hostingPlans, sslCertificate } from '../../data/hosting'
 import { getService } from '../../data/services'
 import { formatUGX } from '../../utils/format'
 import { hostingPlanMessage, whatsappLink } from '../../utils/whatsapp'
@@ -22,7 +22,7 @@ function PricingCard({ plan }) {
   const featured = plan.featured
   return (
     <article
-      className={`relative flex h-full flex-col rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1 ${featured ? 'dark-surface bg-navy-900 text-white shadow-[0_30px_60px_-25px_rgb(11_22_48/0.6)] ring-2 ring-brand-500' : 'bg-white ring-1 ring-line hover:shadow-lift'}`}
+      className={`relative flex h-full flex-col rounded-3xl p-6 lg:p-7 transition-all duration-300 hover:-translate-y-1 ${featured ? 'dark-surface bg-navy-900 text-white shadow-[0_30px_60px_-25px_rgb(11_22_48/0.6)] ring-2 ring-brand-500' : 'bg-white ring-1 ring-line hover:shadow-lift'}`}
     >
       {featured && (
         <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand-500 px-3.5 py-1 text-xs font-semibold text-white shadow-glow">
@@ -82,30 +82,10 @@ export default function Hosting() {
         eyebrow="Hosting & Domain Services"
         title="Reliable Hosting. Professional Support. Your Business Online."
         intro="Get your business online with reliable website hosting and professional domain registration services from Wandie Global Inc."
-        aside={
-          <Reveal delay={0.1} className="hidden lg:block">
-            <div className="rounded-3xl bg-white/[0.05] p-7 ring-1 ring-white/10 backdrop-blur">
-              <p className="text-sm font-semibold text-slate-300">Popular starting prices</p>
-              <dl className="mt-5 divide-y divide-white/10">
-                {[
-                  ['.com domain', formatUGX(55000), '/ year'],
-                  ['.ug domain', formatUGX(150000), '/ year'],
-                  ['Hosting (1 GB)', formatUGX(90000), '/ year'],
-                  ['SSL certificate', formatUGX(sslCertificate.price), '/ year'],
-                ].map(([k, v, p]) => (
-                  <div key={k} className="flex items-center justify-between py-3.5">
-                    <dt className="text-slate-300">{k}</dt>
-                    <dd className="font-display font-bold text-white">
-                      {v} <span className="text-xs font-medium text-slate-400">{p}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Reveal>
-        }
+        image={service.image}
+        imageAlt={service.imageAlt}
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href="#plans" external={false} size="lg">
             Explore Hosting Plans <ArrowDown className="size-4" aria-hidden="true" />
           </Button>
@@ -115,31 +95,18 @@ export default function Hosting() {
         </div>
       </PageHero>
 
-      {/* Intro + services */}
-      <section className="section bg-white" aria-labelledby="hosting-intro">
-        <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <div id="hosting-intro">
-              <SectionHeading align="left" eyebrow="Overview" title="Everything you need to stay online." />
-            </div>
-            <Reveal delay={0.05} className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-              {service.description.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </Reveal>
-          </div>
-          <Reveal delay={0.05}>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {service.offers.map((o) => (
-                <li key={o} className="flex items-start gap-3 rounded-xl bg-surface p-4">
-                  <Check className="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden="true" />
-                  <span className="font-medium text-ink">{o}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
+      <ServiceOverview service={service} title="Everything you need to stay online.">
+        <Reveal delay={0.05}>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {service.offers.map((o) => (
+              <li key={o} className="flex items-center gap-3 rounded-xl bg-surface p-4 sm:max-lg:last:odd:col-span-2">
+                <Check className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
+                <span className="font-medium text-ink">{o}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </ServiceOverview>
 
       {/* Hosting plans */}
       <section id="plans" className="section scroll-mt-20 bg-surface" aria-labelledby="plans-heading">
@@ -151,9 +118,10 @@ export default function Hosting() {
               intro="Every package includes the same professional features. Choose the storage that fits your website today and upgrade as you grow."
             />
           </div>
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Phones swipe through the plans; the top padding leaves room for the "Recommended" badge */}
+          <div className="mt-6 gap-4 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:py-5 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {hostingPlans.map((plan, i) => (
-              <Reveal key={plan.name} delay={(i % 3) * 0.06}>
+              <Reveal key={plan.name} delay={(i % 3) * 0.06} className="max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start">
                 <PricingCard plan={plan} />
               </Reveal>
             ))}
@@ -166,98 +134,47 @@ export default function Hosting() {
 
       {/* Domain pricing */}
       <section className="section bg-white" aria-labelledby="domains-heading">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <div id="domains-heading">
-              <SectionHeading align="left" eyebrow="Domain registration" title="Claim your name online." intro="Register a domain that represents your brand. Prices are per year." />
-            </div>
-            <Reveal delay={0.08} className="dark-surface mt-10 flex items-center gap-5 rounded-3xl bg-navy-900 p-7 text-white">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-500">
-                <Lock className="size-7" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm text-slate-300">{sslCertificate.name}</p>
-                <p className="font-display text-2xl font-bold">
-                  {formatUGX(sslCertificate.price)} <span className="text-sm font-medium text-slate-400">{sslCertificate.period}</span>
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.12} className="mt-6">
-              <WhatsAppButton context="hosting" label="Check domain availability" />
-            </Reveal>
-          </div>
-          <Reveal delay={0.05}>
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <table className="w-full text-left">
-                <caption className="sr-only">Domain registration prices per year</caption>
-                <thead className="bg-surface text-xs font-semibold tracking-wider text-muted uppercase">
-                  <tr>
-                    <th scope="col" className="px-6 py-4">
-                      Domain
-                    </th>
-                    <th scope="col" className="px-6 py-4 text-right">
-                      Annual Price
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {domainPrices.map((d) => (
-                    <tr key={d.tld} className="transition-colors hover:bg-brand-50/50">
-                      <th scope="row" className="px-6 py-4 font-display text-lg font-bold text-ink">
-                        {d.tld}
-                        {d.tld === '.ug' && <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 align-middle font-sans text-[0.7rem] font-semibold text-brand-600">Uganda</span>}
-                      </th>
-                      <td className="px-6 py-4 text-right font-semibold text-ink tabular-nums">{formatUGX(d.price)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="section dark-surface relative overflow-hidden bg-navy-900" aria-labelledby="hosting-benefits">
-        <div className="grid-pattern pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" aria-hidden="true" />
-        <div className="container-x relative">
-          <div id="hosting-benefits">
-            <SectionHeading dark eyebrow="Why host with us" title="Affordable, supported and built around you." />
-          </div>
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {hostingBenefits.map((b, i) => (
-              <Reveal as="li" key={b.title} delay={(i % 4) * 0.05} className="rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
-                <span className="grid size-11 place-items-center rounded-xl bg-brand-500/15 text-accent-400 ring-1 ring-brand-400/30">
-                  <Icon name={b.icon} className="size-5" />
-                </span>
-                <h3 className="mt-5 font-sans text-base font-semibold text-white">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{b.text}</p>
+        <div className="container-x">
+          <h2 id="domains-heading" className="sr-only">
+            Domain prices
+          </h2>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-5">
+            {domainPrices.map((d, i) => (
+              <Reveal
+                as="li"
+                key={d.tld}
+                delay={(i % 5) * 0.04}
+                className="group relative overflow-hidden rounded-2xl bg-surface p-5 ring-1 ring-line transition-colors duration-300 hover:bg-brand-50 hover:ring-brand-500/40 md:p-4 lg:p-6"
+              >
+                <span
+                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand-500 to-accent-400 transition-transform duration-500 group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+                <h3 className="font-display text-2xl font-extrabold text-brand-500 lg:text-3xl">{d.tld}</h3>
+                <p className="mt-3 text-lg font-bold whitespace-nowrap text-ink tabular-nums md:text-sm lg:mt-5 lg:text-lg">{formatUGX(d.price)}</p>
+                <p className="text-sm text-muted">per year</p>
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
 
-      {/* FAQ */}
-      <section className="section bg-white" aria-labelledby="hosting-faq">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <div id="hosting-faq">
-              <SectionHeading align="left" eyebrow="FAQ" title="Hosting & domain questions" />
+          <Reveal delay={0.05} className="dark-surface mt-5 flex flex-col gap-6 rounded-2xl bg-navy-900 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div className="flex items-center gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-accent-400 text-white">
+                <Lock className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm text-slate-300">{sslCertificate.name}</p>
+                <p className="font-display text-xl font-bold text-white">
+                  {formatUGX(sslCertificate.price)} <span className="text-sm font-medium text-slate-400">{sslCertificate.period}</span>
+                </p>
+              </div>
             </div>
-            <Reveal delay={0.05} className="mt-6 rounded-2xl bg-surface p-6">
-              <ShieldCheck className="size-6 text-brand-500" aria-hidden="true" />
-              <p className="mt-3 leading-relaxed text-muted">
-                Policies such as payment methods, renewals and registration times can vary. Our team will confirm the details for your situation.
-              </p>
-              <WhatsAppButton context="hosting" label="Ask our team" size="sm" className="mt-5" />
-            </Reveal>
-          </div>
-          <Reveal delay={0.05}>
-            <Accordion items={hostingFaqs} />
+            <WhatsAppButton context="hosting" label="Check domain availability" />
           </Reveal>
         </div>
       </section>
+
+      <BenefitsSection eyebrow="Why host with us" title="Affordable, supported and built around you." items={hostingBenefits} columns={4} />
 
       <CTASection
         title="Ready to get your business online?"

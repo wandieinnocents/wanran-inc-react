@@ -1,151 +1,98 @@
-import { useParams } from 'react-router-dom'
-import { ArrowRight, Check, Layers, Lightbulb, ListChecks, Puzzle } from 'lucide-react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowRight, Check } from 'lucide-react'
 import Seo from '../../seo/Seo'
 import { breadcrumbLd } from '../../seo/jsonLd'
-import PageHero from '../../components/layout/PageHero'
+import Breadcrumbs from '../../components/layout/Breadcrumbs'
 import Button from '../../components/ui/Button'
-import Notice, { Tag } from '../../components/ui/Notice'
 import Reveal from '../../components/ui/Reveal'
 import SmartImage from '../../components/ui/SmartImage'
-import SectionHeading from '../../components/ui/SectionHeading'
-import ProjectCard from '../../components/cards/ProjectCard'
+import ProjectGallery from '../../components/sections/ProjectGallery'
 import CTASection from '../../components/sections/CTASection'
 import NotFound from '../NotFound'
-import { getProject, projects } from '../../data/portfolio'
+import { getProject } from '../../data/portfolio'
 
-function Block({ icon: IconCmp, title, children }) {
-  return (
-    <Reveal className="rounded-2xl border border-line bg-white p-7">
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-500">
-          <IconCmp className="size-5" aria-hidden="true" />
-        </span>
-        <h2 className="text-xl font-bold text-ink">{title}</h2>
-      </div>
-      <div className="mt-4 leading-relaxed text-muted">{children}</div>
-    </Reveal>
-  )
-}
-
+/** Dark project header (title, description, category, technologies) with the main image overlapping its lower edge. */
 export default function ProjectDetails() {
   const { slug } = useParams()
   const project = getProject(slug)
   if (!project) return <NotFound />
 
   const crumbs = [{ label: 'Home', to: '/' }, { label: 'Portfolio', to: '/portfolio' }, { label: project.title }]
-  const related = projects.filter((p) => p.slug !== project.slug && p.category.slug === project.category.slug)
-  const relatedList = (related.length ? related : projects.filter((p) => p.slug !== project.slug)).slice(0, 3)
 
   return (
     <>
       <Seo title={project.title} description={project.summary} image={project.image} jsonLd={breadcrumbLd(crumbs)} />
-      <PageHero breadcrumbs={crumbs} eyebrow={project.category.name} title={project.title} intro={project.summary} image={project.image} imageAlt={project.imageAlt}>
-        <div className="flex flex-wrap gap-2">
-          <Tag tone="white">{project.category.name}</Tag>
-          {project.isDemo && <Tag>Demonstration project</Tag>}
-        </div>
-      </PageHero>
 
-      <section className="section bg-surface">
-        <div className="container-x">
-          {project.isDemo && (
-            <Notice className="mb-10">
-              This is a demonstration project created to illustrate our approach and capabilities. It does not describe a specific client engagement, and no client outcomes are claimed.
-            </Notice>
-          )}
-          <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
-            <div className="space-y-6">
-              <Block icon={Layers} title="Project overview">
-                <p>{project.overview}</p>
-              </Block>
-              <Block icon={ListChecks} title="Client requirements">
-                <ul className="space-y-2.5">
-                  {project.requirements.map((r) => (
-                    <li key={r} className="flex items-start gap-3">
-                      <Check className="mt-1 size-4 shrink-0 text-brand-500" aria-hidden="true" />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </Block>
-              <Block icon={Puzzle} title="Challenges">
-                <p>{project.challenges}</p>
-              </Block>
-              <Block icon={Lightbulb} title="Our solution">
-                <p>{project.solution}</p>
-              </Block>
+      <article className="bg-white pb-14 lg:pb-20">
+        <header className="dark-surface relative overflow-hidden bg-navy-900 pt-28 pb-40 sm:pb-56 lg:pt-32 lg:pb-72">
+          <div className="grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
+          <div className="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-brand-500/25 blur-[130px]" aria-hidden="true" />
 
-              <Reveal>
-                <h2 className="mt-4 text-xl font-bold text-ink">Screenshots</h2>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  {project.gallery.map((src, i) => (
-                    <SmartImage key={src} src={src} alt={`${project.title}: illustrative image ${i + 1}`} className="rounded-2xl" />
-                  ))}
-                </div>
-                {project.isDemo && <p className="mt-3 text-sm text-muted">Illustrative imagery. Actual project screenshots will be added with verified case studies.</p>}
-              </Reveal>
-
-              <Block icon={Check} title="Outcomes">
-                {project.outcomes?.length ? (
-                  <ul className="space-y-2">
-                    {project.outcomes.map((o) => (
-                      <li key={o}>{o}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>Verified outcomes will be published once confirmed with the client.</p>
-                )}
-              </Block>
+          <div className="container-x relative">
+            <Breadcrumbs items={crumbs} />
+            <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+              <h1 className="text-3xl leading-[1.12] font-extrabold text-white sm:text-4xl lg:text-5xl">{project.title}</h1>
+              <p className="max-w-2xl text-lg leading-relaxed text-slate-300 lg:pb-1">{project.summary}</p>
             </div>
 
-            <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-              <div className="rounded-2xl bg-white p-7 ring-1 ring-line">
-                <h2 className="text-sm font-semibold tracking-wider text-muted uppercase">Project details</h2>
-                <dl className="mt-5 space-y-4 text-sm">
-                  <div>
-                    <dt className="text-muted">Category</dt>
-                    <dd className="mt-0.5 font-semibold text-ink">{project.category.name}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted">Type</dt>
-                    <dd className="mt-0.5 font-semibold text-ink">{project.isDemo ? 'Demonstration concept' : 'Client project'}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted">Technologies used</dt>
-                    <dd className="mt-2 flex flex-wrap gap-1.5">
-                      {project.technologies.map((t) => (
-                        <span key={t} className="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-ink ring-1 ring-line">
-                          {t}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                </dl>
+            <dl className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-[auto_1fr] sm:gap-16 lg:mt-10">
+              <div>
+                <dt className="text-sm text-slate-400">Category</dt>
+                <dd className="mt-2.5">
+                  <Link to={`/portfolio?category=${project.category.slug}`} className="font-semibold text-white underline-offset-4 hover:text-accent-300 hover:underline">
+                    {project.category.name}
+                  </Link>
+                </dd>
               </div>
-              <div className="dark-surface rounded-2xl bg-navy-900 p-7 text-white">
-                <p className="font-display text-lg font-bold">Need something similar?</p>
-                <p className="mt-2 text-sm text-slate-300">Tell us about your project and we&apos;ll recommend the right approach.</p>
-                <Button to="/request-quote" size="sm" className="mt-5 w-full">
-                  Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
+              <div>
+                <dt className="text-sm text-slate-400">Technologies used</dt>
+                <dd className="mt-2">
+                  <ul className="flex flex-wrap gap-2">
+                    {project.technologies.map((t) => (
+                      <li key={t} className="rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white ring-1 ring-white/15">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
-            </aside>
+            </dl>
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section className="section bg-white" aria-labelledby="related-projects">
-        <div className="container-x">
-          <div id="related-projects">
-            <SectionHeading align="left" eyebrow="More work" title="Related projects" />
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {relatedList.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
+        <div className="container-x relative -mt-28 sm:-mt-40 lg:-mt-56">
+          <SmartImage src={project.image} alt={project.imageAlt} ratio="aspect-4/3 sm:aspect-2/1" priority className="rounded-3xl shadow-lift ring-1 ring-black/5" />
+
+          <Reveal className="mt-10 rounded-3xl bg-linear-to-br from-brand-50 to-surface p-7 ring-1 ring-brand-100 sm:p-10 lg:mt-14 lg:p-12">
+            <div className="mx-auto max-w-4xl text-center">
+              <h2 className="text-2xl font-bold text-ink sm:text-3xl">About the project</h2>
+              <hr className="my-6 border-brand-500/20 lg:my-8" />
+              <p className="text-lg leading-relaxed whitespace-pre-line text-slate-700 sm:text-xl sm:leading-9">{project.overview}</p>
+              <hr className="my-6 border-brand-500/20 lg:my-8" />
+              <Button to="/request-quote">
+                Start a similar project <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </Reveal>
+
+          {project.outcomes?.length > 0 && (
+            <Reveal className="mt-12 grid gap-4 md:grid-cols-[1fr_2fr] md:gap-10">
+              <h2 className="text-2xl font-bold text-ink sm:text-3xl">Outcomes</h2>
+              <ul className="space-y-3 text-lg text-slate-700">
+                {project.outcomes.map((o) => (
+                  <li key={o} className="flex items-start gap-3">
+                    <Check className="mt-1 size-5 shrink-0 text-brand-500" aria-hidden="true" />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
         </div>
-      </section>
+      </article>
+
+      {project.gallery?.length > 0 && <ProjectGallery key={project.slug} images={project.gallery} title={project.title} />}
+
       <CTASection />
     </>
   )

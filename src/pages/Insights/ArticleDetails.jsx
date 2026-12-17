@@ -5,7 +5,7 @@ import Seo from '../../seo/Seo'
 import { absoluteUrl } from '../../seo/url'
 import { articleLd, breadcrumbLd } from '../../seo/jsonLd'
 import Breadcrumbs from '../../components/layout/Breadcrumbs'
-import Notice, { Tag } from '../../components/ui/Notice'
+import { Tag } from '../../components/ui/Notice'
 import SmartImage from '../../components/ui/SmartImage'
 import SectionHeading from '../../components/ui/SectionHeading'
 import ArticleCard from '../../components/cards/ArticleCard'
@@ -96,7 +96,7 @@ export default function ArticleDetails() {
     <>
       <Seo title={article.title} description={article.excerpt} image={article.featured_image} type="article" jsonLd={[articleLd(article), breadcrumbLd(crumbs)]} />
 
-      <section className="dark-surface relative overflow-hidden bg-navy-900 pt-32 pb-40 sm:pt-36">
+      <section className="dark-surface relative overflow-hidden bg-navy-900 pt-32 pb-12 sm:pt-36 sm:pb-16">
         <div className="grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
         <div className="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-brand-500/25 blur-[120px]" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl px-5 sm:px-6">
@@ -117,12 +117,11 @@ export default function ArticleDetails() {
         </div>
       </section>
 
-      <article className="relative bg-white pb-20">
-        <div className="mx-auto -mt-28 max-w-4xl px-5 sm:px-6">
+      <article className="bg-white pt-10 pb-20 sm:pt-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6">
           <SmartImage src={article.featured_image} alt={article.imageAlt} ratio="aspect-16/9" priority className="rounded-3xl shadow-lift ring-1 ring-black/5" />
         </div>
         <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
-          {article.isDraft && <Notice className="mb-8">This is draft sample content for layout review. It will be replaced by a genuine, approved article.</Notice>}
           <p className="mb-8 text-xl leading-relaxed font-medium text-ink">{article.excerpt}</p>
           <ArticleBody blocks={article.content} />
           <div className="mt-12 border-t border-line pt-8">
@@ -136,7 +135,8 @@ export default function ArticleDetails() {
           <div id="related-articles">
             <SectionHeading align="left" eyebrow="Keep reading" title="Related articles" />
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Two columns on tablets: drop the odd third card rather than leave a gap */}
+          <div className="mt-8 grid gap-6 md:grid-cols-2 md:max-lg:[&>:nth-child(3)]:hidden lg:mt-10 lg:grid-cols-3">
             {related.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}

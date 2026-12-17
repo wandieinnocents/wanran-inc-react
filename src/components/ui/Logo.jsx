@@ -20,7 +20,7 @@ export default function Logo({ dark = false, className = '', onClick }) {
           <path d="M11 18l10 29 11-21 11 21 10-29" fill="none" stroke="url(#logo-g)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <span className={`font-display text-[1.05rem] leading-none font-extrabold tracking-[0.08em] ${dark ? 'text-white' : 'text-navy-900'}`}>
+      <span className={`font-display whitespace-nowrap text-[1.05rem] leading-none font-extrabold tracking-[0.08em] ${dark ? 'text-white' : 'text-navy-900'}`}>
         WANDIE GLOBAL
       </span>
     </Link>

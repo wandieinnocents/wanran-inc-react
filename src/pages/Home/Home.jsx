@@ -69,9 +69,9 @@ function ServicesOverview() {
             intro="From developing powerful software systems to creating memorable digital experiences, we provide the technology and creative expertise businesses need to thrive."
           />
         </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-10 lg:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.06}>
+            <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-lg:last:odd:col-span-2">
               <ServiceCard service={s} dark />
             </Reveal>
           ))}

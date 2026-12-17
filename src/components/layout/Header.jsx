@@ -74,16 +74,13 @@ function ServicesDropdown({ item, onTop }) {
                       to={child.to}
                       onClick={close}
                       className={({ isActive }) =>
-                        `group flex gap-3 rounded-xl p-3 transition-colors ${isActive ? 'bg-brand-50' : 'hover:bg-surface'}`
+                        `group flex items-center gap-3 rounded-xl p-3 transition-colors ${isActive ? 'bg-brand-50' : 'hover:bg-surface'}`
                       }
                     >
                       <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-500 transition-colors group-hover:bg-brand-500 group-hover:text-white">
                         <Icon name={child.icon} className="size-5" />
                       </span>
-                      <span>
-                        <span className="block text-sm leading-snug font-semibold text-ink">{child.label}</span>
-                        <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted">{child.summary}</span>
-                      </span>
+                      <span className="text-sm leading-snug font-semibold text-ink">{child.label}</span>
                     </NavLink>
                   </li>
                 ))}
@@ -138,7 +135,7 @@ function MobileDrawer({ open, onClose }) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           <motion.div
             className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -270,7 +267,7 @@ export default function Header({ overlay = false }) {
       <div className={`container-x flex items-center justify-between gap-6 transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
         <Logo dark={onTop} />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
             {mainNav.map((item) =>
               item.children ? (
@@ -307,7 +304,7 @@ export default function Header({ overlay = false }) {
           <button
             type="button"
             onClick={() => setDrawer(true)}
-            className={`grid size-11 place-items-center rounded-full lg:hidden ${onTop ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-surface text-ink'}`}
+            className={`grid size-11 place-items-center rounded-full xl:hidden ${onTop ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-surface text-ink'}`}
             aria-label="Open menu"
             aria-expanded={drawer}
           >

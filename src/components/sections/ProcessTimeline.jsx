@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
@@ -10,12 +10,12 @@ const AUTOPLAY_MS = 4500
 
 /** One colour story per step (class names written out so Tailwind keeps them). */
 const themes = [
-  { icon: 'from-sky-400 to-blue-600', glow: 'bg-sky-500/30', text: 'text-sky-300', ring: 'ring-sky-400/60', bar: 'from-sky-400 to-blue-500', dot: 'bg-sky-400' },
-  { icon: 'from-violet-400 to-indigo-600', glow: 'bg-violet-500/30', text: 'text-violet-300', ring: 'ring-violet-400/60', bar: 'from-violet-400 to-indigo-500', dot: 'bg-violet-400' },
-  { icon: 'from-fuchsia-400 to-pink-600', glow: 'bg-fuchsia-500/30', text: 'text-fuchsia-300', ring: 'ring-fuchsia-400/60', bar: 'from-fuchsia-400 to-pink-500', dot: 'bg-fuchsia-400' },
-  { icon: 'from-teal-300 to-emerald-600', glow: 'bg-teal-500/30', text: 'text-teal-300', ring: 'ring-teal-400/60', bar: 'from-teal-300 to-emerald-500', dot: 'bg-teal-400' },
-  { icon: 'from-amber-300 to-orange-600', glow: 'bg-amber-500/30', text: 'text-amber-300', ring: 'ring-amber-400/60', bar: 'from-amber-300 to-orange-500', dot: 'bg-amber-400' },
-  { icon: 'from-rose-400 to-red-600', glow: 'bg-rose-500/30', text: 'text-rose-300', ring: 'ring-rose-400/60', bar: 'from-rose-400 to-red-500', dot: 'bg-rose-400' },
+  { icon: 'from-sky-400 to-blue-600', glow: 'bg-sky-500/30', ring: 'ring-sky-400/60', bar: 'from-sky-400 to-blue-500', dot: 'bg-sky-400' },
+  { icon: 'from-violet-400 to-indigo-600', glow: 'bg-violet-500/30', ring: 'ring-violet-400/60', bar: 'from-violet-400 to-indigo-500', dot: 'bg-violet-400' },
+  { icon: 'from-fuchsia-400 to-pink-600', glow: 'bg-fuchsia-500/30', ring: 'ring-fuchsia-400/60', bar: 'from-fuchsia-400 to-pink-500', dot: 'bg-fuchsia-400' },
+  { icon: 'from-teal-300 to-emerald-600', glow: 'bg-teal-500/30', ring: 'ring-teal-400/60', bar: 'from-teal-300 to-emerald-500', dot: 'bg-teal-400' },
+  { icon: 'from-amber-300 to-orange-600', glow: 'bg-amber-500/30', ring: 'ring-amber-400/60', bar: 'from-amber-300 to-orange-500', dot: 'bg-amber-400' },
+  { icon: 'from-rose-400 to-red-600', glow: 'bg-rose-500/30', ring: 'ring-rose-400/60', bar: 'from-rose-400 to-red-500', dot: 'bg-rose-400' },
 ]
 
 /** Sliding process carousel: swipe / scroll, arrows, step dots and a gentle autoplay. */
@@ -158,16 +158,6 @@ export default function ProcessTimeline() {
                     <h3 className="relative mt-7 text-xl leading-snug font-bold text-white">{step.title}</h3>
                     <p className="relative mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate-400">{step.text}</p>
 
-                    <span className={`relative mt-6 inline-flex items-center gap-1 text-sm font-semibold ${t.text}`}>
-                      {i < total - 1 ? (
-                        <>
-                          Next: {processSteps[i + 1].title} <ChevronRight className="size-4" aria-hidden="true" />
-                        </>
-                      ) : (
-                        'Ongoing partnership'
-                      )}
-                    </span>
-
                     {/* autoplay progress on the active card */}
                     <span className="absolute inset-x-0 bottom-0 h-1 bg-white/5" aria-hidden="true">
                       {isActive && (
@@ -194,7 +184,7 @@ export default function ProcessTimeline() {
               onClick={() => goTo(i)}
               aria-label={step.title}
               aria-current={i === active ? 'step' : undefined}
-              className={`h-2.5 rounded-full transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 ${
+              className={`relative h-2.5 rounded-full transition-all after:absolute after:-inset-x-1.25 after:-inset-y-4 duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 ${
                 i === active ? `w-10 ${themes[i % themes.length].dot}` : 'w-2.5 bg-white/20 hover:bg-white/40'
               }`}
             />

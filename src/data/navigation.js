@@ -6,7 +6,7 @@ export const mainNav = [
   {
     label: 'Services',
     to: '/services',
-    children: services.map((s) => ({ label: s.title, to: servicePath(s.slug), icon: s.icon, summary: s.summary })),
+    children: services.map((s) => ({ label: s.title, to: servicePath(s.slug), icon: s.icon })),
   },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Insights', to: '/insights' },

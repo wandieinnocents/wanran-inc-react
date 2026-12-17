@@ -1,14 +1,13 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Seo from '../../seo/Seo'
 import { breadcrumbLd } from '../../seo/jsonLd'
 import PageHero from '../../components/layout/PageHero'
 import Button from '../../components/ui/Button'
-import Icon from '../../components/ui/Icon'
 import Reveal from '../../components/ui/Reveal'
+import ServiceCard from '../../components/cards/ServiceCard'
 import ProcessTimeline from '../../components/sections/ProcessTimeline'
 import CTASection from '../../components/sections/CTASection'
-import { services, servicePath } from '../../data/services'
+import { services } from '../../data/services'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Services' }]
 
@@ -22,73 +21,43 @@ export default function Services() {
       />
       <PageHero
         breadcrumbs={crumbs}
-        eyebrow="Our services"
         title="Comprehensive Digital Solutions for a Connected World."
         intro="From developing powerful software systems to creating memorable digital experiences, we provide the technology and creative expertise businesses need to thrive."
+        image="/images/office-team.webp"
+        imageAlt="Development team collaborating at workstations in a modern office"
       >
-        <ul className="flex flex-wrap gap-2">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link
-                to={servicePath(s.slug)}
-                className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3.5 py-2 text-sm text-slate-200 ring-1 ring-white/10 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <Icon name={s.icon} className="size-4 text-accent-400" />
-                {s.shortTitle}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button to="/request-quote" size="lg">
+            Request a Quote <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+          <Button to="/contact" variant="ghostLight" size="lg">
+            Contact Us
+          </Button>
+        </div>
       </PageHero>
 
-      <section className="section bg-white" aria-labelledby="all-services">
-        <div className="container-x">
+      {/* Same dark card grid as the homepage services section */}
+      <section className="section dark-surface relative overflow-hidden border-t border-white/10 bg-navy-900" aria-labelledby="all-services">
+        <div className="grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute top-1/3 -right-32 size-96 rounded-full bg-brand-500/20 blur-[120px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-accent-400/10 blur-[120px]" aria-hidden="true" />
+        <div className="container-x relative">
           <h2 id="all-services" className="sr-only">
             All services
           </h2>
-          <div className="space-y-6">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {services.map((s, i) => (
-              <Reveal key={s.slug}>
-                <article className="group grid overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift lg:grid-cols-[0.9fr_1.1fr]">
-                  <div className={`relative min-h-60 overflow-hidden ${i % 2 ? 'lg:order-2' : ''}`}>
-                    <img src={s.image} alt={s.imageAlt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-linear-to-tr from-navy-900/60 to-transparent" aria-hidden="true" />
-                    <span className="absolute top-5 left-5 grid size-12 place-items-center rounded-xl bg-white/95 text-brand-500 shadow-soft">
-                      <Icon name={s.icon} className="size-6" />
-                    </span>
-                    <span className="absolute bottom-4 left-5 font-display text-6xl font-extrabold text-white/25" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div className="p-7 sm:p-10">
-                    <h3 className="text-2xl font-bold text-ink">{s.title}</h3>
-                    <p className="mt-2 font-medium text-brand-500">{s.headline}</p>
-                    <p className="mt-4 leading-relaxed text-muted">{s.summary}</p>
-                    <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                      {s.offers.slice(0, 6).map((o) => (
-                        <li key={o} className="flex items-start gap-2.5 text-[0.9375rem] text-slate-700">
-                          <Check className="mt-1 size-4 shrink-0 text-brand-500" aria-hidden="true" />
-                          {o}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <Button to={servicePath(s.slug)} size="sm">
-                        Explore service<span className="sr-only">: {s.title}</span> <ArrowUpRight className="size-4" aria-hidden="true" />
-                      </Button>
-                      <Link to={`/request-quote?service=${s.slug}`} className="text-sm font-semibold text-ink hover:text-brand-500">
-                        Request a quote <ArrowRight className="inline size-4" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
+              <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-lg:last:odd:col-span-2">
+                <ServiceCard service={s} dark />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <ProcessTimeline />
+      <div className="border-t border-white/10 bg-navy-900">
+        <ProcessTimeline />
+      </div>
 
       <CTASection
         title="Not sure where to start?"

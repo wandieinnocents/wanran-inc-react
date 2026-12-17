@@ -10,7 +10,7 @@ export default function Breadcrumbs({ items, dark = true }) {
           return (
             <li key={item.label} className="flex items-center gap-1.5">
               {item.to && !last ? (
-                <Link to={item.to} className={dark ? 'hover:text-white' : 'hover:text-ink'}>
+                <Link to={item.to} className={`-my-2 py-2 ${dark ? 'hover:text-white' : 'hover:text-ink'}`}>
                   {item.label}
                 </Link>
               ) : (

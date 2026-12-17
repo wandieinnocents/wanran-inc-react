@@ -39,7 +39,7 @@ export const projects = [
     solution:
       'A modular page system with reusable sections, a content management back office and consistent calls to action across every page.',
     technologies: ['React', 'Tailwind CSS', 'Laravel', 'MySQL'],
-    gallery: ['/images/laptop-code.webp', '/images/code-monitors.webp'],
+    gallery: ['/images/laptop-code.webp', '/images/code-monitors.webp', '/images/ui-wireframes.webp', '/images/business-meeting.webp', '/images/developer-laptop.webp'],
   },
   {
     slug: 'business-management-system-concept',
@@ -62,7 +62,7 @@ export const projects = [
     solution:
       'Role-based modules sharing a single database, with dashboards, audit trails and exportable reports for decision-makers.',
     technologies: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Tailwind CSS'],
-    gallery: ['/images/developers-discussing.webp', '/images/office-team.webp'],
+    gallery: ['/images/developers-discussing.webp', '/images/office-team.webp', '/images/analytics-laptop.webp', '/images/presentation.webp', '/images/code-screen.webp'],
   },
   {
     slug: 'mobile-service-app-concept',
@@ -85,7 +85,7 @@ export const projects = [
     solution:
       'A cross-platform application with a lightweight interface, offline-friendly screens and a secure API connection.',
     technologies: ['React Native', 'REST API', 'Laravel', 'Push notifications'],
-    gallery: ['/images/woman-developer.webp', '/images/ui-wireframes.webp'],
+    gallery: ['/images/woman-developer.webp', '/images/ui-wireframes.webp', '/images/ux-sticky-notes.webp', '/images/team-laptops.webp', '/images/developer-laptop.webp'],
   },
   {
     slug: 'brand-identity-system-concept',
@@ -108,7 +108,7 @@ export const projects = [
     solution:
       'A brand toolkit with logo variations, colour palette, typography and practical guidelines, applied to stationery and social media templates.',
     technologies: ['Adobe Illustrator', 'Adobe Photoshop', 'Figma'],
-    gallery: ['/images/business-meeting.webp', '/images/ux-sticky-notes.webp'],
+    gallery: ['/images/business-meeting.webp', '/images/ux-sticky-notes.webp', '/images/ui-wireframes.webp', '/images/team-laptops.webp', '/images/consulting-meeting.webp'],
   },
   {
     slug: 'dashboard-ux-redesign-concept',
@@ -131,7 +131,7 @@ export const projects = [
     solution:
       'Task-based navigation, clearer information hierarchy and a component library documented for consistent implementation.',
     technologies: ['Figma', 'Design systems', 'Usability testing'],
-    gallery: ['/images/ux-sticky-notes.webp', '/images/dashboard.webp'],
+    gallery: ['/images/ux-sticky-notes.webp', '/images/dashboard.webp', '/images/business-meeting.webp', '/images/analytics-laptop.webp', '/images/developers-discussing.webp'],
   },
   {
     slug: 'online-store-concept',
@@ -154,7 +154,7 @@ export const projects = [
     solution:
       'A clean storefront, short checkout with payment integration and a back office linking orders to inventory.',
     technologies: ['Laravel', 'React', 'MySQL', 'Payment gateway API'],
-    gallery: ['/images/analytics-laptop.webp', '/images/tech-laptop.webp'],
+    gallery: ['/images/analytics-laptop.webp', '/images/tech-laptop.webp', '/images/mobile-app.webp', '/images/ui-wireframes.webp', '/images/office-team.webp'],
   },
 ]
 

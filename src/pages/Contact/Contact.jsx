@@ -1,11 +1,14 @@
-import { Clock, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { ArrowDown, Clock, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import Seo from '../../seo/Seo'
 import { breadcrumbLd, organizationLd } from '../../seo/jsonLd'
 import PageHero from '../../components/layout/PageHero'
+import Button from '../../components/ui/Button'
 import Reveal from '../../components/ui/Reveal'
+import WhatsAppButton from '../../components/ui/WhatsAppButton'
 import { WhatsAppIcon } from '../../components/ui/BrandIcons'
 import { SelectField, TextAreaField, TextField } from '../../components/forms/Fields'
 import FormStatus from '../../components/forms/FormStatus'
+import CTASection from '../../components/sections/CTASection'
 import useForm from '../../hooks/useForm'
 import { budgetOptions, company } from '../../data/company'
 import { services } from '../../data/services'
@@ -22,19 +25,23 @@ const rules = {
   message: { required: 'Project description', min: 10, max: 5000 },
 }
 
+/** +256790022849 -> +256 790 022 849 */
+const whatsappDisplay = `+${company.contact.whatsapp.replace(/(\d{3})(?=\d)/g, '$1 ')}`
+
 const serviceOptions = [...services.map((s) => s.title), 'Other / not sure']
 
-function ContactCard({ icon: IconCmp, title, children, accent = 'bg-brand-50 text-brand-500' }) {
+/** One row in the dark contact panel. */
+function ContactItem({ icon: IconCmp, title, children }) {
   return (
-    <div className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
-      <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${accent}`}>
+    <li className="flex gap-3 py-4 sm:gap-4 sm:py-5">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-accent-400 ring-1 ring-white/10">
         <IconCmp className="size-5" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <h3 className="font-sans text-sm font-semibold text-muted">{title}</h3>
-        <div className="mt-1 space-y-0.5 font-semibold text-ink">{children}</div>
+        <h3 className="font-sans text-sm font-medium text-slate-400">{title}</h3>
+        <div className="mt-1 space-y-1 font-semibold text-white">{children}</div>
       </div>
-    </div>
+    </li>
   )
 }
 
@@ -44,8 +51,6 @@ export default function Contact() {
     rules,
     onSubmit: submitContact,
   })
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(company.map.query)}&output=embed`
-  const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.map.query)}`
 
   return (
     <>
@@ -59,58 +64,57 @@ export default function Contact() {
         eyebrow="Contact us"
         title="Let's Talk About Your Next Project."
         intro="Whether you are looking to develop a website, build custom software, launch a mobile application, establish your brand or improve your technology infrastructure, Wandie Global Inc. is ready to help."
-      />
+        image="/images/consulting-meeting.webp"
+        imageAlt="Two colleagues celebrating across a meeting table"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href="#contact-form" external={false} size="lg">
+            Send a Message <ArrowDown className="size-4" aria-hidden="true" />
+          </Button>
+          <WhatsAppButton size="lg" label="Chat on WhatsApp" />
+        </div>
+      </PageHero>
 
-      <section className="section bg-surface">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          {/* Contact details */}
-          <Reveal className="space-y-4">
-            <h2 className="text-2xl font-bold text-ink">Get in touch</h2>
-            <p className="text-muted">Reach us directly on any of the channels below. WhatsApp is usually the quickest way to start a conversation.</p>
+      {/* Contact panel: dark details beside the form */}
+      <section id="contact-form" className="section scroll-mt-16 bg-surface">
+        <div className="container-x">
+          <Reveal className="grid overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-line lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="dark-surface relative overflow-hidden bg-navy-900 p-6 sm:p-10">
+              <div className="grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
+              <div className="pointer-events-none absolute -right-32 -bottom-32 size-96 rounded-full bg-brand-500/30 blur-[110px]" aria-hidden="true" />
+              <div className="relative">
+                <h2 className="text-2xl font-bold text-white">Get in touch</h2>
+                <p className="mt-2 leading-relaxed text-slate-300">Reach us directly on any of the channels below. WhatsApp is usually the quickest way to start a conversation.</p>
+                <ul className="mt-5 divide-y divide-white/10">
+                  <ContactItem icon={WhatsAppIcon} title="WhatsApp">
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1 transition-colors hover:text-accent-300">
+                      {whatsappDisplay} <ExternalLink className="size-3.5 opacity-70" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </ContactItem>
+                  <ContactItem icon={Phone} title="Phone">
+                    {company.contact.phones.map((p) => (
+                      <a key={p.tel} href={`tel:${p.tel}`} className="block py-1 transition-colors hover:text-accent-300">
+                        {p.display} <span className="text-xs font-normal text-slate-400">({p.label})</span>
+                      </a>
+                    ))}
+                  </ContactItem>
+                  <ContactItem icon={Mail} title="Email">
+                    <a href={`mailto:${company.contact.email}`} className="block py-1 text-sm [overflow-wrap:anywhere] transition-colors min-[400px]:text-base hover:text-accent-300">
+                      {company.contact.email}
+                    </a>
+                  </ContactItem>
+                  <ContactItem icon={MapPin} title="Location">
+                    <p>{company.contact.address}</p>
+                  </ContactItem>
+                  <ContactItem icon={Clock} title="Response">
+                    <p className="font-normal text-slate-300">We aim to respond to enquiries as soon as possible during business days.</p>
+                  </ContactItem>
+                </ul>
+              </div>
+            </div>
 
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl bg-[#1FA855] p-5 text-white transition-colors hover:bg-[#178a45]"
-            >
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15">
-                <WhatsAppIcon className="size-5" />
-              </span>
-              <span>
-                <span className="block text-sm text-white/80">Chat on WhatsApp</span>
-                <span className="block font-semibold">{company.contact.phones[0].display}</span>
-              </span>
-              <ExternalLink className="ml-auto size-4 opacity-70" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-
-            <ContactCard icon={Phone} title="Phone">
-              {company.contact.phones.map((p) => (
-                <a key={p.tel} href={`tel:${p.tel}`} className="block hover:text-brand-500">
-                  {p.display} <span className="text-xs font-normal text-muted">({p.label})</span>
-                </a>
-              ))}
-            </ContactCard>
-            <ContactCard icon={Mail} title="Email">
-              <a href={`mailto:${company.contact.email}`} className="block break-all hover:text-brand-500">
-                {company.contact.email}
-              </a>
-            </ContactCard>
-            <ContactCard icon={MapPin} title="Location">
-              <p>{company.contact.address}</p>
-              <a href={mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-500 hover:text-brand-600">
-                Open in Google Maps <ExternalLink className="size-3.5" aria-hidden="true" />
-              </a>
-            </ContactCard>
-            <ContactCard icon={Clock} title="Response" accent="bg-navy-900 text-accent-400">
-              <p className="font-normal text-muted">We aim to respond to enquiries as soon as possible during business days.</p>
-            </ContactCard>
-          </Reveal>
-
-          {/* Form */}
-          <Reveal delay={0.05}>
-            <form ref={formRef} onSubmit={handleSubmit} noValidate className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-line sm:p-10" aria-labelledby="contact-form-title">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="p-6 sm:p-10" aria-labelledby="contact-form-title">
               <h2 id="contact-form-title" className="text-2xl font-bold text-ink">
                 Send us a message
               </h2>
@@ -141,7 +145,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-7 font-semibold text-white shadow-glow transition-colors hover:bg-brand-600 disabled:opacity-60"
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-500 px-7 font-semibold text-white shadow-glow transition-colors hover:bg-brand-600 disabled:opacity-60"
                 >
                   {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
                   {submitting ? 'Sending…' : 'Send Message'}
@@ -153,36 +157,8 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map */}
-      <section className="bg-white pb-20" aria-labelledby="map-heading">
-        <div className="container-x">
-          <div className="flex flex-col gap-2 py-10 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 id="map-heading" className="text-2xl font-bold text-ink">
-                Find us
-              </h2>
-              <p className="mt-1 text-muted">{company.contact.address}</p>
-            </div>
-            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600">
-              Get directions <ExternalLink className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-          <div className="relative overflow-hidden rounded-3xl bg-surface ring-1 ring-line">
-            {/* Shown behind the map, and visible if the embed is blocked or offline. */}
-            <div className="grid-pattern-light absolute inset-0 flex flex-col items-center justify-center gap-2 text-center" aria-hidden="true">
-              <MapPin className="size-8 text-brand-500" />
-              <p className="font-semibold text-ink">{company.contact.address}</p>
-            </div>
-            <iframe
-              title={`Map showing ${company.contact.address}`}
-              src={mapSrc}
-              className="relative h-[380px] w-full border-0 sm:h-[440px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-        </div>
-      </section>
+      {/* WhatsApp replaces the default "Contact Us" button, which would link back to this page */}
+      <CTASection whatsappContext="general" />
     </>
   )
 }

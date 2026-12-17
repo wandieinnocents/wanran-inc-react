@@ -25,12 +25,12 @@ export default function CTASection({
             <span className="h-px w-6 bg-accent-300" aria-hidden="true" />
             Ready when you are
           </p>
-          <h2 className="mt-4 text-3xl leading-tight font-bold text-white sm:text-4xl lg:text-5xl">{title}</h2>
+          <h2 className="mt-4 text-3xl leading-tight font-bold text-white sm:text-4xl xl:text-5xl">{title}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg lg:mx-0">{text}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur-md sm:p-8">
-          <div className="flex flex-col gap-3">
+        <Reveal delay={0.1} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-md sm:p-8">
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <Button to={primary.to} variant="white" size="lg" className="w-full">
               {primary.label}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -43,12 +43,12 @@ export default function CTASection({
               </Button>
             )}
           </div>
-          <div className="mt-6 grid gap-3 border-t border-white/15 pt-6 text-sm sm:grid-cols-2 lg:grid-cols-1">
-            <a href={`tel:${phone.tel}`} className="flex items-center gap-2.5 text-blue-50 transition-colors hover:text-white">
+          <div className="mt-5 grid border-t border-white/15 pt-3 text-sm sm:grid-cols-2 lg:grid-cols-1">
+            <a href={`tel:${phone.tel}`} className="flex min-h-11 items-center justify-center gap-2.5 text-blue-50 transition-colors hover:text-white">
               <Phone className="size-4 shrink-0 text-accent-300" aria-hidden="true" />
               {phone.display}
             </a>
-            <a href={`mailto:${company.contact.email}`} className="flex min-w-0 items-center gap-2.5 text-blue-50 transition-colors hover:text-white">
+            <a href={`mailto:${company.contact.email}`} className="flex min-h-11 min-w-0 items-center justify-center gap-2.5 text-blue-50 transition-colors hover:text-white">
               <Mail className="size-4 shrink-0 text-accent-300" aria-hidden="true" />
               <span className="truncate">{company.contact.email}</span>
             </a>

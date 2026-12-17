@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react'
+import { Component, Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -11,9 +11,20 @@ import { getService, servicePath } from '../../data/services'
 
 // Three.js is large: load the 3D scene on its own, after the page text.
 const DeveloperScene = lazy(() => import('../three/DeveloperScene'))
-
-/** The five specialisms named in the hero copy, linked to their pages. */
 const highlights = ['website-development', 'software-development', 'mobile-app-development', 'branding', 'ui-ux-design'].map(getService)
+
+/** The 3D scene is decoration: if it fails, hide it and keep the page. */
+class SceneBoundary extends Component {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 
 function HeroScene() {
   const reduce = useReducedMotion()
@@ -21,20 +32,20 @@ function HeroScene() {
 
   return (
     <div className="relative mx-auto aspect-[1/0.88] w-full max-w-[600px] lg:mr-[-2rem] lg:max-w-none">
-      {/* Glow under the platform (also visible while the 3D loads) */}
       <div className="pointer-events-none absolute inset-x-[10%] top-[48%] bottom-[4%] rounded-[50%] bg-brand-500/25 blur-3xl" aria-hidden="true" />
 
       {!failed && (
-        <Suspense fallback={null}>
-          <DeveloperScene reduceMotion={!!reduce} onError={() => setFailed(true)} />
-        </Suspense>
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <DeveloperScene reduceMotion={!!reduce} onError={() => setFailed(true)} />
+          </Suspense>
+        </SceneBoundary>
       )}
 
     </div>
   )
 }
 
-/** One colour theme per orb: soft white-to-tint face, matching ring and icon. */
 const orbThemes = [
   {
     ring: 'bg-[conic-gradient(from_0deg,#3b82f6,#7dd3fc,transparent_60%,#3b82f6)]',
