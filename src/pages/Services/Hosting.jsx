@@ -29,26 +29,26 @@ function PricingCard({ plan }) {
           <Star className="size-3.5 fill-current" aria-hidden="true" /> Recommended
         </span>
       )}
-      <div className="flex items-center justify-between">
-        <h3 className={`font-display text-sm font-bold tracking-[0.2em] ${featured ? 'text-accent-400' : 'text-brand-500'}`}>{plan.name}</h3>
+      <div className="flex items-center justify-between max-sm:justify-center max-sm:gap-3">
+        <h3 className={`font-display text-sm font-bold tracking-[0.2em] ${featured ? 'text-accent-400' : 'text-ink'}`}>{plan.name}</h3>
         <HardDrive className={`size-5 ${featured ? 'text-slate-400' : 'text-slate-300'}`} aria-hidden="true" />
       </div>
       <p className={`mt-6 font-display text-[2.6rem] leading-none font-extrabold tracking-tight ${featured ? 'text-white' : 'text-ink'}`}>
         {plan.storage}
         <span className={`ml-1.5 text-base font-semibold ${featured ? 'text-slate-300' : 'text-muted'}`}>storage</span>
       </p>
-      <p className="mt-4 flex items-baseline gap-1.5">
+      <p className="mt-4 flex items-baseline gap-1.5 max-sm:justify-center">
         <span className={`text-xs font-semibold ${featured ? 'text-slate-300' : 'text-muted'}`}>UGX</span>
         <span className={`font-display text-2xl font-bold ${featured ? 'text-white' : 'text-ink'}`}>{plan.price.toLocaleString('en-US')}</span>
         <span className={`text-sm ${featured ? 'text-slate-300' : 'text-muted'}`}>/ Year</span>
       </p>
-      <p className={`mt-2 text-sm ${featured ? 'text-slate-400' : 'text-muted'}`}>{plan.ideal}</p>
+      <p className={`text-base font-normal mt-2 ${featured ? 'text-slate-400' : 'text-muted'}`}>{plan.ideal}</p>
 
       <ul className={`mt-6 flex-1 space-y-2.5 border-t pt-6 text-sm ${featured ? 'border-white/10' : 'border-line'}`}>
         {hostingFeatures.map((f) => (
-          <li key={f} className="flex items-start gap-2.5">
+          <li key={f} className="flex items-start gap-2.5 text-left">
             <Check className={`mt-0.5 size-4 shrink-0 ${featured ? 'text-accent-400' : 'text-brand-500'}`} aria-hidden="true" />
-            <span className={featured ? 'text-slate-200' : 'text-slate-700'}>{f}</span>
+            <span className={featured ? 'text-slate-200' : 'text-ink'}>{f}</span>
           </li>
         ))}
       </ul>
@@ -99,7 +99,7 @@ export default function Hosting() {
         <Reveal delay={0.05}>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {service.offers.map((o) => (
-              <li key={o} className="flex items-center gap-3 rounded-xl bg-surface p-4 sm:max-lg:last:odd:col-span-2">
+              <li key={o} className="flex items-center gap-3 rounded-xl bg-surface p-4 text-left sm:max-lg:last:odd:col-span-2">
                 <Check className="size-5 shrink-0 text-brand-500" aria-hidden="true" />
                 <span className="font-medium text-ink">{o}</span>
               </li>
@@ -126,7 +126,7 @@ export default function Hosting() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm text-muted">
+          <p className="text-base font-normal mt-8 text-center text-muted">
             Features are subject to the actual hosting configuration. Contact us to confirm details for your specific requirements.
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function Hosting() {
                   className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand-500 to-accent-400 transition-transform duration-500 group-hover:scale-x-100"
                   aria-hidden="true"
                 />
-                <h3 className="font-display text-2xl font-extrabold text-brand-500 lg:text-3xl">{d.tld}</h3>
+                <h3 className="font-display text-2xl font-extrabold text-ink lg:text-3xl">{d.tld}</h3>
                 <p className="mt-3 text-lg font-bold whitespace-nowrap text-ink tabular-nums md:text-sm lg:mt-5 lg:text-lg">{formatUGX(d.price)}</p>
                 <p className="text-sm text-muted">per year</p>
               </Reveal>
@@ -158,7 +158,7 @@ export default function Hosting() {
           </ul>
 
           <Reveal delay={0.05} className="dark-surface mt-5 flex flex-col gap-6 rounded-2xl bg-navy-900 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 max-sm:flex-col">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-accent-400 text-white">
                 <Lock className="size-5" aria-hidden="true" />
               </span>

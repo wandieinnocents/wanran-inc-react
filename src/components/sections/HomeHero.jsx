@@ -53,7 +53,6 @@ const orbThemes = [
     dash: 'border-blue-200',
     icon: 'from-blue-600 to-sky-400 shadow-blue-500/40',
     halo: 'group-hover:bg-blue-400/35',
-    text: 'text-blue-600',
   },
   {
     ring: 'bg-[conic-gradient(from_0deg,#8b5cf6,#d8b4fe,transparent_60%,#8b5cf6)]',
@@ -61,7 +60,6 @@ const orbThemes = [
     dash: 'border-violet-200',
     icon: 'from-violet-600 to-fuchsia-400 shadow-violet-500/40',
     halo: 'group-hover:bg-violet-400/35',
-    text: 'text-violet-600',
   },
   {
     ring: 'bg-[conic-gradient(from_0deg,#14b8a6,#99f6e4,transparent_60%,#14b8a6)]',
@@ -69,7 +67,6 @@ const orbThemes = [
     dash: 'border-teal-200',
     icon: 'from-teal-500 to-cyan-400 shadow-teal-500/40',
     halo: 'group-hover:bg-teal-400/35',
-    text: 'text-teal-600',
   },
   {
     ring: 'bg-[conic-gradient(from_0deg,#f43f5e,#fda4af,transparent_60%,#f43f5e)]',
@@ -77,7 +74,6 @@ const orbThemes = [
     dash: 'border-rose-200',
     icon: 'from-rose-500 to-orange-400 shadow-rose-500/40',
     halo: 'group-hover:bg-rose-400/35',
-    text: 'text-rose-600',
   },
   {
     ring: 'bg-[conic-gradient(from_0deg,#f59e0b,#fde68a,transparent_60%,#f59e0b)]',
@@ -85,7 +81,6 @@ const orbThemes = [
     dash: 'border-amber-200',
     icon: 'from-amber-500 to-yellow-400 shadow-amber-500/40',
     halo: 'group-hover:bg-amber-400/35',
-    text: 'text-amber-600',
   },
 ]
 
@@ -110,7 +105,7 @@ function ServiceOrb({ service, index }) {
         </span>
       </span>
       <span className="mt-4 font-display text-sm leading-snug font-bold text-ink sm:text-base">{title}</span>
-      <span className={`mt-1 inline-flex items-center gap-1 text-xs font-semibold opacity-80 transition-all group-hover:gap-2 group-hover:opacity-100 sm:text-sm ${t.text}`}>
+      <span className={`mt-1 inline-flex items-center gap-1 text-xs font-semibold text-ink transition-all group-hover:gap-2 sm:text-sm`}>
         Explore <ArrowUpRight className="size-3.5" aria-hidden="true" />
       </span>
     </Link>
@@ -137,7 +132,7 @@ export default function HomeHero() {
               </h1>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-xl sm:leading-relaxed lg:mx-0">
+              <p className="text-base font-normal mx-auto mt-6 max-w-xl leading-relaxed text-slate-300 lg:mx-0">
                 Wandie Global Inc. is a leading technology company specializing in professional website design and development, software development, mobile application development, corporate branding and UI/UX design.
               </p>
             </Reveal>

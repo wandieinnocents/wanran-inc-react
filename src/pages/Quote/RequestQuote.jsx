@@ -35,7 +35,7 @@ function FormSection({ number, title, text, children }) {
   return (
     <div className="border-t border-line px-6 py-8 sm:px-10 sm:py-10">
       <fieldset className="min-w-0">
-        <legend className="flex items-center gap-4">
+        <legend className="flex items-center gap-4 max-sm:w-full max-sm:flex-col max-sm:gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-500 font-display font-bold text-white" aria-hidden="true">
             {number}
           </span>
@@ -91,7 +91,7 @@ export default function RequestQuote() {
                 <h2 id="quote-form-title" className="text-2xl font-bold text-ink sm:text-3xl">
                   Project details
                 </h2>
-                <p className="mt-2 text-muted">
+                <p className="text-base font-normal mt-2 text-muted">
                   Three short steps. Fields marked <span className="text-red-500">*</span> are required.
                 </p>
               </div>
@@ -160,14 +160,14 @@ export default function RequestQuote() {
               <h2 className="relative text-xl font-bold">What happens next?</h2>
               <ol className="relative mt-7">
                 {steps.map((s, i) => (
-                  <li key={s.title} className="relative flex gap-4 pb-8 last:pb-0">
-                    {i < steps.length - 1 && <span className="absolute top-11 bottom-0 left-[1.375rem] w-px bg-white/15" aria-hidden="true" />}
+                  <li key={s.title} className="relative flex gap-4 pb-8 last:pb-0 max-sm:flex-col max-sm:items-center max-sm:gap-3">
+                    {i < steps.length - 1 && <span className="absolute top-11 bottom-0 left-[1.375rem] w-px bg-white/15 max-sm:hidden" aria-hidden="true" />}
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-accent-400 ring-1 ring-white/15">
                       <s.icon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
                       <h3 className="font-sans font-semibold tracking-normal">{s.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-300">{s.text}</p>
+                      <p className="text-base font-normal mt-1 leading-relaxed text-slate-300">{s.text}</p>
                     </div>
                   </li>
                 ))}
@@ -176,16 +176,16 @@ export default function RequestQuote() {
 
             <Reveal delay={0.1} className="rounded-3xl bg-white p-7 shadow-soft ring-1 ring-line sm:p-8">
               <h2 className="text-xl font-bold text-ink">Prefer to talk?</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">Chat with our team or call us directly.</p>
+              <p className="text-base font-normal mt-2 leading-relaxed text-muted">Chat with our team or call us directly.</p>
               <div className="mt-5 grid gap-3">
                 <WhatsAppButton className="w-full" />
                 <Button href={`tel:${company.contact.phones[0].tel}`} variant="secondary" className="w-full">
                   <Phone className="size-4" aria-hidden="true" /> {company.contact.phones[0].display}
                 </Button>
               </div>
-              <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm text-slate-700">
+              <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm text-ink">
                 {['Requirements reviewed by our team', 'Clear scope and next steps', 'Solutions tailored to your needs'].map((t) => (
-                  <li key={t} className="flex items-center gap-2.5">
+                  <li key={t} className="flex items-center gap-2.5 text-left">
                     <CheckCircle2 className="size-4 shrink-0 text-brand-500" aria-hidden="true" />
                     {t}
                   </li>

@@ -17,7 +17,7 @@ export default function NotFound() {
             404
           </p>
           <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl">This page could not be found.</h1>
-          <p className="mx-auto mt-4 max-w-lg text-lg text-slate-300">The link may be broken or the page may have moved. Let&apos;s get you back on track.</p>
+          <p className="text-base font-normal mx-auto mt-4 max-w-lg text-slate-300">The link may be broken or the page may have moved. Let&apos;s get you back on track.</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button to="/" size="lg">
               <ArrowLeft className="size-4" aria-hidden="true" /> Back to Home

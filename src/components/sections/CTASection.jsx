@@ -26,7 +26,7 @@ export default function CTASection({
             Ready when you are
           </p>
           <h2 className="mt-4 text-3xl leading-tight font-bold text-white sm:text-4xl xl:text-5xl">{title}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg lg:mx-0">{text}</p>
+          <p className="text-base font-normal mx-auto mt-5 max-w-2xl leading-relaxed text-blue-100/90 lg:mx-0">{text}</p>
         </Reveal>
 
         <Reveal delay={0.1} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-md sm:p-8">

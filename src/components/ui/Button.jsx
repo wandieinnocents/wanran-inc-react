@@ -6,14 +6,14 @@ const variants = {
   secondary: 'bg-white text-ink ring-1 ring-line hover:ring-slate-300 hover:bg-surface',
   dark: 'bg-navy-900 text-white hover:bg-navy-800',
   ghostLight: 'bg-white/5 text-white ring-1 ring-white/20 hover:bg-white/10 hover:ring-white/35 backdrop-blur',
-  white: 'bg-white text-navy-900 hover:bg-brand-50',
+  white: 'bg-white text-ink hover:bg-brand-50',
   whatsapp: 'bg-[#1FA855] text-white hover:bg-[#178a45] shadow-[0_10px_30px_-14px_rgb(31_168_85/0.8)]',
 }
 
 const sizes = {
   sm: 'h-10 px-4 text-sm gap-2',
   md: 'h-12 px-6 text-[0.9375rem] gap-2.5',
-  lg: 'h-14 px-7 text-base gap-3',
+  lg: 'h-14 px-7 text-base gap-3 md:max-lg:h-12 md:max-lg:px-4 md:max-lg:text-sm md:max-lg:gap-2',
 }
 
 /**

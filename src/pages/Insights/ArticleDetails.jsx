@@ -57,7 +57,7 @@ function ShareLinks({ title }) {
     }
   }
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 max-sm:justify-center">
       <span className="mr-1 text-sm font-semibold text-ink">Share:</span>
       {links.map(({ name, href, Icon }) => (
         <a
@@ -74,7 +74,7 @@ function ShareLinks({ title }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-slate-700 ring-1 ring-line transition-colors hover:bg-navy-900 hover:text-white"
+        className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-ink ring-1 ring-line transition-colors hover:bg-navy-900 hover:text-white"
       >
         {copied ? <Check className="size-4" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
         <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
@@ -101,12 +101,12 @@ export default function ArticleDetails() {
         <div className="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-brand-500/25 blur-[120px]" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl px-5 sm:px-6">
           <Breadcrumbs items={crumbs} />
-          <div className="mt-8 flex flex-wrap items-center gap-2">
+          <div className="mt-8 flex flex-wrap items-center gap-2 max-sm:justify-center">
             <Tag tone="white">{article.category.name}</Tag>
             {article.isDraft && <Tag>Draft article</Tag>}
           </div>
           <h1 className="mt-5 text-3xl leading-tight font-extrabold text-white sm:text-5xl">{article.title}</h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-400 max-sm:justify-center">
             {article.author && <span className="font-medium text-slate-200">By {article.author}</span>}
             <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
             <span aria-hidden="true">•</span>
@@ -122,7 +122,7 @@ export default function ArticleDetails() {
           <SmartImage src={article.featured_image} alt={article.imageAlt} ratio="aspect-16/9" priority className="rounded-3xl shadow-lift ring-1 ring-black/5" />
         </div>
         <div className="mx-auto mt-12 max-w-3xl px-5 sm:px-6">
-          <p className="mb-8 text-xl leading-relaxed font-medium text-ink">{article.excerpt}</p>
+          <p className="text-base font-normal mb-8 leading-relaxed text-ink">{article.excerpt}</p>
           <ArticleBody blocks={article.content} />
           <div className="mt-12 border-t border-line pt-8">
             <ShareLinks title={article.title} />

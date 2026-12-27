@@ -18,7 +18,7 @@ function CompactStats() {
               className={`relative flex flex-col gap-2 p-6 sm:p-10 ${i % 2 === 0 ? 'border-r border-line' : ''} ${i < 2 ? 'border-b border-line lg:border-b-0' : ''} ${i === 1 ? 'lg:border-r' : ''}`}
             >
               <dt className="order-2 text-sm leading-snug font-medium text-muted sm:text-[0.9375rem]">{s.label}</dt>
-              <dd className="order-1 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
+              <dd className="order-1 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
                 <Counter value={s.value} suffix={s.suffix} format={s.format} />
               </dd>
               <span className="absolute top-0 left-6 h-1 w-10 rounded-b-full bg-linear-to-r from-brand-500 to-accent-400 sm:left-10" aria-hidden="true" />
@@ -42,11 +42,11 @@ export default function StatsSection({ compact = false }) {
       <div className="pointer-events-none absolute -top-24 left-1/4 size-72 rounded-full bg-white/15 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-20 -bottom-28 size-72 rounded-full bg-accent-400/30 blur-3xl" aria-hidden="true" />
       <div className="container-x relative">
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/20">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/20">
           {stats.map((s, i) => {
             const StatIcon = icons[i % icons.length]
             return (
-              <Reveal key={s.label} delay={i * 0.07} className="group flex items-start gap-3 sm:gap-4 lg:justify-center lg:px-6">
+              <Reveal key={s.label} delay={i * 0.07} className="group flex items-start gap-3 max-sm:flex-col max-sm:items-center sm:gap-4 md:max-lg:flex-col md:max-lg:items-center md:max-lg:px-3 md:max-lg:text-center lg:justify-center lg:px-6">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition-transform duration-300 group-hover:scale-110 sm:size-12">
                   <StatIcon className="size-5 sm:size-6" aria-hidden="true" />
                 </span>

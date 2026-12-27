@@ -15,8 +15,8 @@
   --color-accent-400: #38bdf8;
   --color-accent-300: #7dd3fc;
   --color-surface: #f5f7fa;
-  --color-ink: #111827;
-  --color-muted: #64748b;
+  --color-ink: #000000;
+  --color-muted: #000000;
   --color-line: #e2e8f0;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -64,6 +64,10 @@
   p {
     text-wrap: pretty;
   }
+  /* Phones: page text is centred. Bulleted, ticked and numbered lists stay left-aligned (text-left). */
+  main {
+    @apply max-sm:text-center;
+  }
   ::selection {
     @apply bg-brand-500 text-white;
   }
@@ -86,7 +90,7 @@
     @apply py-10 sm:py-12 lg:py-16;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-brand-500 uppercase;
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-ink uppercase;
   }
   .eyebrow-dark {
     @apply text-accent-400;
@@ -107,26 +111,26 @@
     @apply bg-linear-to-r from-brand-400 via-accent-400 to-accent-300 bg-clip-text text-transparent;
   }
   .prose-article p {
-    @apply mb-5 text-[1.0625rem] leading-8 text-slate-700;
+    @apply mb-5 text-base leading-8 font-normal text-ink;
   }
   .prose-article h2 {
     @apply mt-10 mb-4 text-2xl font-bold text-ink;
   }
   .prose-article ul {
-    @apply mb-6 list-disc space-y-2 pl-6 text-slate-700;
+    @apply mb-6 list-disc space-y-2 pl-6 text-left text-ink;
   }
   .prose-legal h2 {
     @apply mt-10 mb-3 text-xl font-bold text-ink;
   }
   .prose-legal p,
   .prose-legal li {
-    @apply leading-7 text-slate-700;
+    @apply leading-7 text-ink;
   }
   .prose-legal p {
     @apply mb-4;
   }
   .prose-legal ul {
-    @apply mb-4 list-disc space-y-1.5 pl-6;
+    @apply mb-4 list-disc space-y-1.5 pl-6 text-left;
   }
 }
 

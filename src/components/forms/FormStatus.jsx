@@ -26,14 +26,14 @@ export default function FormStatus({ result, dark = false, compact = false, cont
 
   return (
     <div role="alert" className={`rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 ${className}`}>
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3 max-sm:flex-col max-sm:items-center">
         <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-600" aria-hidden="true" />
         <div>
           <p className="font-semibold">Your message has not been sent</p>
           <p className="mt-1 text-sm leading-relaxed">{result.message}</p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2 pl-8">
+      <div className="mt-4 flex flex-wrap gap-2 max-sm:justify-center sm:pl-8">
         <a
           href={whatsappLink({ context })}
           target="_blank"

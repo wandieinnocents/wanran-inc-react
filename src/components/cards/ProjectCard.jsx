@@ -21,8 +21,8 @@ export default function ProjectCard({ project, large = false }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col px-1 pt-5">
-        <p className="flex flex-wrap items-center gap-x-2 text-sm">
-          <span className="font-semibold text-brand-500">{project.category.name}</span>
+        <p className="flex flex-wrap items-center gap-x-2 text-sm max-sm:justify-center">
+          <span className="font-semibold text-ink">{project.category.name}</span>
           {project.isDemo && (
             <>
               <span className="text-slate-300" aria-hidden="true">/</span>
@@ -35,7 +35,7 @@ export default function ProjectCard({ project, large = false }) {
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 leading-relaxed text-muted">{project.summary}</p>
+        <p className="text-base font-normal mt-2 leading-relaxed text-muted">{project.summary}</p>
       </div>
     </article>
   )

@@ -16,9 +16,9 @@ import { services } from '../../data/services'
 function Introduction() {
   return (
     <section className="section bg-white" aria-labelledby="intro-heading">
-      <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16">
-        {/* Image stretches to the height of the copy on desktop */}
-        <Reveal className="relative order-2 min-h-[280px] sm:min-h-[380px] lg:order-1 lg:min-h-0">
+      <div className="container-x grid gap-10 md:grid-cols-2 md:items-stretch lg:gap-16">
+        {/* Image stretches to the height of the copy from tablets up */}
+        <Reveal className="relative order-2 min-h-[280px] sm:min-h-[380px] md:order-1 md:min-h-0">
           <div className="absolute -inset-3 rounded-[2rem] bg-linear-to-br from-brand-100 via-white to-accent-300/30 sm:-inset-4" aria-hidden="true" />
           <div className="absolute inset-0 overflow-hidden rounded-3xl shadow-lift">
             <img
@@ -30,11 +30,11 @@ function Introduction() {
             <div className="absolute inset-0 bg-linear-to-t from-navy-900/60 via-transparent to-transparent" aria-hidden="true" />
           </div>
         </Reveal>
-        <div className="order-1 flex flex-col justify-center lg:order-2 lg:py-6">
+        <div className="order-1 flex flex-col justify-center max-sm:items-center md:order-2 lg:py-6">
           <div id="intro-heading">
             <SectionHeading align="left" eyebrow="Who we are" title="Technology That Creates Possibilities." />
           </div>
-          <Reveal delay={0.05} className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          <Reveal delay={0.05} className="text-base font-normal mt-6 space-y-4 leading-relaxed text-muted">
             <p>
               At Wandie Global Inc., we believe technology should do more than solve problems. It should create opportunities, improve efficiency and help businesses achieve more.
             </p>
@@ -69,9 +69,9 @@ function ServicesOverview() {
             intro="From developing powerful software systems to creating memorable digital experiences, we provide the technology and creative expertise businesses need to thrive."
           />
         </div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-10 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:mt-10">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-lg:last:odd:col-span-2">
+            <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-md:last:odd:col-span-2">
               <ServiceCard service={s} dark />
             </Reveal>
           ))}

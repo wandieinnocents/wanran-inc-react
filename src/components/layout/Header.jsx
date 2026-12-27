@@ -49,7 +49,7 @@ function ServicesDropdown({ item, onTop }) {
         aria-expanded={open}
         aria-controls="services-menu"
         onClick={() => setOpen((v) => !v)}
-        className={`${linkBase} inline-flex items-center gap-1 ${active ? (onTop ? 'text-white' : 'text-brand-500') : onTop ? 'text-slate-200 hover:text-white' : 'text-slate-700 hover:text-ink'}`}
+        className={`${linkBase} inline-flex items-center gap-1 ${active ? (onTop ? 'text-white' : 'text-ink') : onTop ? 'text-slate-200 hover:text-white' : 'text-ink hover:text-ink'}`}
       >
         {item.label}
         <ChevronDown className={`size-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -87,7 +87,7 @@ function ServicesDropdown({ item, onTop }) {
               </ul>
               <div className="flex items-center justify-between gap-4 border-t border-line bg-surface px-6 py-4">
                 <p className="text-sm text-muted">Not sure what you need? We&apos;ll help you scope it.</p>
-                <Link to="/services" onClick={close} className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600">
+                <Link to="/services" onClick={close} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand-600">
                   View all services <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -183,7 +183,7 @@ function MobileDrawer({ open, onClose }) {
                       {servicesOpen && (
                         <ul id="mobile-services" className="mt-1 mb-2 ml-4 space-y-0.5 border-l border-line pl-3">
                           <li>
-                            <NavLink to="/services" end onClick={onClose} className={({ isActive }) => `block rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-600' : 'text-brand-500 hover:bg-surface'}`}>
+                            <NavLink to="/services" end onClick={onClose} className={({ isActive }) => `block rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive ? 'bg-brand-50 text-ink' : 'text-ink hover:bg-surface'}`}>
                               All services
                             </NavLink>
                           </li>
@@ -193,7 +193,7 @@ function MobileDrawer({ open, onClose }) {
                                 to={child.to}
                                 onClick={onClose}
                                 className={({ isActive }) =>
-                                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${isActive ? 'bg-brand-50 font-semibold text-brand-600' : 'text-slate-700 hover:bg-surface'}`
+                                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${isActive ? 'bg-brand-50 font-semibold text-ink' : 'text-ink hover:bg-surface'}`
                                 }
                               >
                                 <Icon name={child.icon} className="size-4 shrink-0 text-brand-500" />
@@ -211,7 +211,7 @@ function MobileDrawer({ open, onClose }) {
                         end={item.to === '/'}
                         onClick={onClose}
                         className={({ isActive }) =>
-                          `block rounded-xl px-4 py-3 text-base font-semibold ${isActive ? 'bg-brand-50 text-brand-600' : 'text-ink hover:bg-surface'}`
+                          `block rounded-xl px-4 py-3 text-base font-semibold ${isActive ? 'bg-brand-50 text-ink' : 'text-ink hover:bg-surface'}`
                         }
                       >
                         {item.label}
@@ -278,7 +278,7 @@ export default function Header({ overlay = false }) {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `${linkBase} ${isActive ? (onTop ? 'text-white' : 'text-brand-500') : onTop ? 'text-slate-200 hover:text-white' : 'text-slate-700 hover:text-ink'}`
+                      `${linkBase} ${isActive ? (onTop ? 'text-white' : 'text-ink') : onTop ? 'text-slate-200 hover:text-white' : 'text-ink hover:text-ink'}`
                     }
                   >
                     {({ isActive }) => (

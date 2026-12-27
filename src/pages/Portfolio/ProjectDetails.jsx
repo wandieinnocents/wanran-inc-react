@@ -32,7 +32,7 @@ export default function ProjectDetails() {
             <Breadcrumbs items={crumbs} />
             <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
               <h1 className="text-3xl leading-[1.12] font-extrabold text-white sm:text-4xl lg:text-5xl">{project.title}</h1>
-              <p className="max-w-2xl text-lg leading-relaxed text-slate-300 lg:pb-1">{project.summary}</p>
+              <p className="text-base font-normal max-w-2xl leading-relaxed text-slate-300 lg:pb-1">{project.summary}</p>
             </div>
 
             <dl className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-[auto_1fr] sm:gap-16 lg:mt-10">
@@ -47,7 +47,7 @@ export default function ProjectDetails() {
               <div>
                 <dt className="text-sm text-slate-400">Technologies used</dt>
                 <dd className="mt-2">
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-2 max-sm:justify-center">
                     {project.technologies.map((t) => (
                       <li key={t} className="rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white ring-1 ring-white/15">
                         {t}
@@ -67,7 +67,7 @@ export default function ProjectDetails() {
             <div className="mx-auto max-w-4xl text-center">
               <h2 className="text-2xl font-bold text-ink sm:text-3xl">About the project</h2>
               <hr className="my-6 border-brand-500/20 lg:my-8" />
-              <p className="text-lg leading-relaxed whitespace-pre-line text-slate-700 sm:text-xl sm:leading-9">{project.overview}</p>
+              <p className="text-base font-normal leading-relaxed whitespace-pre-line text-ink">{project.overview}</p>
               <hr className="my-6 border-brand-500/20 lg:my-8" />
               <Button to="/request-quote">
                 Start a similar project <ArrowRight className="size-4" aria-hidden="true" />
@@ -78,9 +78,9 @@ export default function ProjectDetails() {
           {project.outcomes?.length > 0 && (
             <Reveal className="mt-12 grid gap-4 md:grid-cols-[1fr_2fr] md:gap-10">
               <h2 className="text-2xl font-bold text-ink sm:text-3xl">Outcomes</h2>
-              <ul className="space-y-3 text-lg text-slate-700">
+              <ul className="space-y-3 text-lg text-ink">
                 {project.outcomes.map((o) => (
-                  <li key={o} className="flex items-start gap-3">
+                  <li key={o} className="flex items-start gap-3 text-left">
                     <Check className="mt-1 size-5 shrink-0 text-brand-500" aria-hidden="true" />
                     {o}
                   </li>

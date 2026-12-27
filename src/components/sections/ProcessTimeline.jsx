@@ -93,7 +93,7 @@ export default function ProcessTimeline() {
       <div className={`pointer-events-none absolute -top-40 left-1/2 size-[560px] -translate-x-1/2 rounded-full blur-[140px] transition-colors duration-700 ${theme.glow}`} aria-hidden="true" />
 
       <div className="container-x relative">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 max-sm:items-center sm:flex-row sm:items-end sm:justify-between">
           <div id="process-heading">
             <SectionHeading dark align="left" eyebrow="How we work" title="From Concept to Completion." intro="A clear, collaborative process inspired by Agile." />
           </div>
@@ -141,7 +141,7 @@ export default function ProcessTimeline() {
                   <button
                     type="button"
                     onClick={() => goTo(i)}
-                    className={`group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-7 text-left ring-1 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:p-8 ${
+                    className={`group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-7 text-left ring-1 max-sm:items-center max-sm:text-center transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:p-8 ${
                       isActive
                         ? `-translate-y-1 bg-white/[0.08] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] ${t.ring}`
                         : 'bg-white/[0.03] ring-white/10 hover:bg-white/[0.06] hover:ring-white/20'
@@ -156,7 +156,7 @@ export default function ProcessTimeline() {
                       <Icon name={step.icon} className="size-7" />
                     </span>
                     <h3 className="relative mt-7 text-xl leading-snug font-bold text-white">{step.title}</h3>
-                    <p className="relative mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate-400">{step.text}</p>
+                    <p className="text-base font-normal relative mt-3 flex-1 leading-relaxed text-slate-400">{step.text}</p>
 
                     {/* autoplay progress on the active card */}
                     <span className="absolute inset-x-0 bottom-0 h-1 bg-white/5" aria-hidden="true">

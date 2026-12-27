@@ -23,13 +23,13 @@ export default function BenefitsSection({ eyebrow, title, items, columns = 3 }) 
               delay={(i % columns) * 0.05}
               className={`group w-full rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/[0.07] hover:ring-brand-400/50 sm:w-[calc((100%-1rem)/2)] sm:p-6 ${width}`}
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 max-sm:flex-col">
                 <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-accent-400 text-white">
                   <Icon name={b.icon} className="size-5" />
                 </span>
                 <h3 className="font-sans text-base leading-snug font-semibold text-white">{b.title}</h3>
               </div>
-              {b.text && <p className="mt-4 text-sm leading-relaxed text-slate-400">{b.text}</p>}
+              {b.text && <p className="text-base font-normal mt-4 leading-relaxed text-slate-400">{b.text}</p>}
             </Reveal>
           ))}
         </ul>

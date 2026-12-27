@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
             <SectionHeading dark align="left" eyebrow="Why choose us" title="Your Trusted Partner in Technology and Innovation." />
           </div>
           <Reveal delay={0.05}>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">Quality, usability and long-term value in every project.</p>
+            <p className="text-base font-normal mt-5 max-w-md max-sm:mx-auto leading-relaxed text-slate-300">Quality, usability and long-term value in every project.</p>
           </Reveal>
           <Reveal delay={0.1} className="relative mt-6 overflow-hidden rounded-3xl ring-1 ring-white/10">
             <img
@@ -44,13 +44,13 @@ export default function WhyChooseUs() {
                 className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-linear-to-r from-brand-500 to-violet-400 transition-transform duration-500 group-hover:scale-x-100"
                 aria-hidden="true"
               />
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 max-sm:flex-col">
                 <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-violet-500 text-white shadow-[0_12px_24px_-10px_rgb(99_102_241/0.8)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <h3 className="text-base leading-snug font-bold text-white">{item.title}</h3>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.text}</p>
+              <p className="text-base font-normal mt-3 leading-relaxed text-slate-400">{item.text}</p>
             </Reveal>
           ))}
         </ul>

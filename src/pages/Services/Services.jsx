@@ -45,9 +45,9 @@ export default function Services() {
           <h2 id="all-services" className="sr-only">
             All services
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
             {services.map((s, i) => (
-              <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-lg:last:odd:col-span-2">
+              <Reveal key={s.slug} delay={(i % 3) * 0.06} className="sm:max-md:last:odd:col-span-2">
                 <ServiceCard service={s} dark />
               </Reveal>
             ))}

@@ -81,7 +81,7 @@ export default function ProjectGallery({ images, title }) {
   return (
     <section className="overflow-hidden bg-surface py-10 lg:py-14" aria-labelledby="gallery-heading" aria-roledescription="carousel">
       <div className="container-x">
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-center max-sm:gap-4">
           <h2 id="gallery-heading" className="text-2xl font-bold text-ink sm:text-3xl">
             Project gallery
           </h2>

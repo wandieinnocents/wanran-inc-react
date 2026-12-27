@@ -9,7 +9,7 @@ const bad = 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
 
 function Label({ id, label, required, optional }) {
   return (
-    <label htmlFor={id} className="mb-2 flex items-center gap-1 text-sm font-semibold text-ink">
+    <label htmlFor={id} className="mb-2 flex items-center gap-1 text-sm max-sm:justify-center font-semibold text-ink">
       {label}
       {required && (
         <span className="text-red-500" aria-hidden="true">
@@ -141,9 +141,9 @@ export function MultiSelectField({ id, label, required, optional, error, options
         )}
       </div>
       {value.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Selected">
+        <ul className="mt-3 flex flex-wrap gap-2 max-sm:justify-center" aria-label="Selected">
           {value.map((v) => (
-            <li key={v} className="inline-flex items-center gap-1 rounded-full bg-brand-50 py-1 pr-1 pl-3 text-sm font-medium text-brand-600 ring-1 ring-brand-100">
+            <li key={v} className="inline-flex items-center gap-1 rounded-full bg-brand-50 py-1 pr-1 pl-3 text-sm font-medium text-ink ring-1 ring-brand-100">
               {v}
               <button type="button" onClick={() => toggle(v)} aria-label={`Remove ${v}`} className="grid size-6 shrink-0 place-items-center rounded-full hover:bg-brand-100">
                 <X className="size-3.5" aria-hidden="true" />

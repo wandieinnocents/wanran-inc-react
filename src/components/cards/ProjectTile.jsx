@@ -13,7 +13,7 @@ export default function ProjectTile({ project }) {
         imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
       <div className="absolute inset-0 bg-linear-to-t from-navy-950/90 via-navy-950/30 to-transparent" aria-hidden="true" />
-      <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-600 shadow-soft backdrop-blur">
+      <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-soft backdrop-blur">
         {project.category.name}
       </span>
       <span

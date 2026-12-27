@@ -31,7 +31,7 @@ export default function NewsletterForm() {
       <label htmlFor="newsletter-email" className="text-sm font-semibold text-white">
         Subscribe to our newsletter
       </label>
-      <p className="mt-1 text-sm text-slate-400">Technology insights and company updates, occasionally.</p>
+      <p className="text-base font-normal mt-1 text-slate-400">Technology insights and company updates, occasionally.</p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <input
           id="newsletter-email"

@@ -74,7 +74,7 @@ export default function Insights() {
             <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
               <Newspaper className="mx-auto size-10 text-slate-300" aria-hidden="true" />
               <p className="mt-4 font-semibold text-ink">No articles in this category yet</p>
-              <p className="mt-1 text-sm text-muted">Check back soon or explore another category.</p>
+              <p className="text-base font-normal mt-1 text-muted">Check back soon or explore another category.</p>
             </div>
           )}
         </div>

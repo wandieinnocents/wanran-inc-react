@@ -12,16 +12,16 @@ export default function ArticleCard({ article }) {
         <span className="absolute top-5 left-5 rounded-full bg-navy-950/75 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">{article.category.name}</span>
       </div>
       <div className="flex flex-1 flex-col p-7 pt-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400 max-sm:justify-center">
           <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <Clock3 className="size-3.5" aria-hidden="true" /> {readingTime(article.content)} min read
           </span>
         </div>
         <h3 className="mt-3 text-xl leading-snug font-bold text-white transition-colors group-hover:text-accent-300">{article.title}</h3>
-        <p className="mt-3 line-clamp-3 leading-relaxed text-slate-300">{article.excerpt}</p>
+        <p className="text-base font-normal mt-3 line-clamp-3 leading-relaxed text-slate-300">{article.excerpt}</p>
         <div className="mt-auto pt-6">
-          <div className="flex items-center justify-between border-t border-white/10 pt-5">
+          <div className="flex items-center justify-between max-sm:justify-center max-sm:gap-4 border-t border-white/10 pt-5">
             <Link to={`/insights/${article.slug}`} className="text-sm font-semibold text-white after:absolute after:inset-0 after:rounded-3xl">
               Read Article<span className="sr-only">: {article.title}</span>
               {article.isDraft && <span className="ml-3 text-xs font-medium text-slate-400">Draft</span>}

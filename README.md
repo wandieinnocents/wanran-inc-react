@@ -72,7 +72,7 @@ All content is centralised. Edit these files instead of components:
 
 ### Images
 
-Photos are stored locally in `public/images/` as optimised WebP (sourced from Unsplash under the Unsplash License). They are not of Wandie Global Inc. staff or clients. Replace them with company photography when available, keeping similar dimensions (about 1400px wide).
+Photos are stored locally in `public/images/` as optimised WebP (sourced from Unsplash under the Unsplash License, except these from Pexels under the Pexels License: `software-developer.webp` and `developer-smiling.webp` by Naboth Otieno, `consultant-video-call.webp` by Okurut Eric, `consultant-light-suit.webp` by Musinga Pictures, `laptop-office-kigali.webp` by placiderapson). They are not of Wandie Global Inc. staff or clients. Replace them with company photography when available, keeping similar dimensions (about 1400px wide).
 
 ---
 

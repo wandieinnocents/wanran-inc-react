@@ -51,8 +51,8 @@ export default function PrivacyPolicy() {
 
       <h2>Contact us</h2>
       <p>
-        For privacy questions, contact us at <a className="font-semibold text-brand-500 underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a> or call{' '}
-        <a className="font-semibold text-brand-500 underline" href={`tel:${company.contact.phones[0].tel}`}>{company.contact.phones[0].display}</a>. Our location: {company.contact.address}.
+        For privacy questions, contact us at <a className="font-semibold text-ink underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a> or call{' '}
+        <a className="font-semibold text-ink underline" href={`tel:${company.contact.phones[0].tel}`}>{company.contact.phones[0].display}</a>. Our location: {company.contact.address}.
       </p>
     </LegalLayout>
   )

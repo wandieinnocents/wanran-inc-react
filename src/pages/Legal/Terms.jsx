@@ -47,7 +47,7 @@ export default function Terms() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms? Email <a className="font-semibold text-brand-500 underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+        Questions about these terms? Email <a className="font-semibold text-ink underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
       </p>
     </LegalLayout>
   )

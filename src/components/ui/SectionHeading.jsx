@@ -17,7 +17,7 @@ export default function SectionHeading({ eyebrow, title, intro, align = 'center'
         {title}
       </Tag>
       {intro && (
-        <p className={`mt-3 text-base leading-relaxed sm:text-lg ${dark ? 'text-slate-300' : 'text-muted'}`}>{intro}</p>
+        <p className={`text-base font-normal mt-3 leading-relaxed ${dark ? 'text-slate-300' : 'text-muted'}`}>{intro}</p>
       )}
     </Reveal>
   )

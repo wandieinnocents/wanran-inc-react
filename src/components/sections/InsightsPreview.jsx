@@ -10,7 +10,7 @@ export default function InsightsPreview() {
   return (
     <section className="section bg-white" aria-labelledby="insights-heading">
       <div className="container-x">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 max-sm:items-center lg:flex-row lg:items-end lg:justify-between">
           <div id="insights-heading">
             <SectionHeading
               align="left"

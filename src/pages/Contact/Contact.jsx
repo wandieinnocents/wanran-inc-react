@@ -33,7 +33,7 @@ const serviceOptions = [...services.map((s) => s.title), 'Other / not sure']
 /** One row in the dark contact panel. */
 function ContactItem({ icon: IconCmp, title, children }) {
   return (
-    <li className="flex gap-3 py-4 sm:gap-4 sm:py-5">
+    <li className="flex gap-3 py-4 max-sm:flex-col max-sm:items-center sm:gap-4 sm:py-5">
       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-accent-400 ring-1 ring-white/10">
         <IconCmp className="size-5" aria-hidden="true" />
       </span>
@@ -84,8 +84,8 @@ export default function Contact() {
               <div className="pointer-events-none absolute -right-32 -bottom-32 size-96 rounded-full bg-brand-500/30 blur-[110px]" aria-hidden="true" />
               <div className="relative">
                 <h2 className="text-2xl font-bold text-white">Get in touch</h2>
-                <p className="mt-2 leading-relaxed text-slate-300">Reach us directly on any of the channels below. WhatsApp is usually the quickest way to start a conversation.</p>
-                <ul className="mt-5 divide-y divide-white/10">
+                <p className="text-base font-normal mt-2 leading-relaxed text-slate-300">Reach us directly on any of the channels below. WhatsApp is usually the quickest way to start a conversation.</p>
+                <ul className="mt-5 divide-white/10 max-md:divide-y md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:divide-y">
                   <ContactItem icon={WhatsAppIcon} title="WhatsApp">
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1 transition-colors hover:text-accent-300">
                       {whatsappDisplay} <ExternalLink className="size-3.5 opacity-70" aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function Contact() {
                     <p>{company.contact.address}</p>
                   </ContactItem>
                   <ContactItem icon={Clock} title="Response">
-                    <p className="font-normal text-slate-300">We aim to respond to enquiries as soon as possible during business days.</p>
+                    <p className="text-base font-normal text-slate-300">We aim to respond to enquiries as soon as possible during business days.</p>
                   </ContactItem>
                 </ul>
               </div>
@@ -118,7 +118,7 @@ export default function Contact() {
               <h2 id="contact-form-title" className="text-2xl font-bold text-ink">
                 Send us a message
               </h2>
-              <p className="mt-2 text-sm text-muted">
+              <p className="text-base font-normal mt-2 text-muted">
                 Fields marked <span className="text-red-500">*</span> are required.
               </p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2">

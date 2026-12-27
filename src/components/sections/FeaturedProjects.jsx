@@ -11,7 +11,7 @@ export default function FeaturedProjects() {
   return (
     <section className="section bg-white" aria-labelledby="projects-heading">
       <div className="container-x">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 max-sm:items-center sm:flex-row sm:items-end sm:justify-between">
           <div id="projects-heading">
             <SectionHeading align="left" eyebrow="Featured work" title="Turning Ideas Into Digital Reality." />
           </div>
