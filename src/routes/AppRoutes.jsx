@@ -11,6 +11,8 @@ const ServicePage = lazy(() => import('../pages/Services/ServicePage'))
 const Hosting = lazy(() => import('../pages/Services/Hosting'))
 const Portfolio = lazy(() => import('../pages/Portfolio/Portfolio'))
 const ProjectDetails = lazy(() => import('../pages/Portfolio/ProjectDetails'))
+const Inventory = lazy(() => import('../pages/Inventory/Inventory'))
+const Innovations = lazy(() => import('../pages/Innovations/Innovations'))
 const Insights = lazy(() => import('../pages/Insights/Insights'))
 const ArticleDetails = lazy(() => import('../pages/Insights/ArticleDetails'))
 const Contact = lazy(() => import('../pages/Contact/Contact'))
@@ -35,6 +37,8 @@ export default function AppRoutes() {
           ))}
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="portfolio/:slug" element={<ProjectDetails />} />
+        <Route path="inventory" element={<Inventory />} />
+        <Route path="innovations" element={<Innovations />} />
         <Route path="insights" element={<Insights />} />
         <Route path="insights/:slug" element={<ArticleDetails />} />
         <Route path="contact" element={<Contact />} />

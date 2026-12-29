@@ -39,6 +39,8 @@ const paths = [
   ...services.map((s) => [`/services/${s}`, '0.8', 'monthly']),
   ['/portfolio', '0.7', 'weekly'],
   ...projects.map((s) => [`/portfolio/${s}`, '0.5', 'monthly']),
+  ['/inventory', '0.7', 'weekly'],
+  ['/innovations', '0.7', 'weekly'],
   ['/insights', '0.7', 'weekly'],
   ...articles.map((s) => [`/insights/${s}`, '0.5', 'monthly']),
   ['/contact', '0.8', 'yearly'],

@@ -9,6 +9,8 @@ export const mainNav = [
     children: services.map((s) => ({ label: s.title, to: servicePath(s.slug), icon: s.icon })),
   },
   { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Inventory', to: '/inventory' },
+  { label: 'Innovations', to: '/innovations' },
   { label: 'Insights', to: '/insights' },
   { label: 'Contact Us', to: '/contact' },
 ]
@@ -17,6 +19,8 @@ export const footerQuickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Inventory', to: '/inventory' },
+  { label: 'Innovations', to: '/innovations' },
   { label: 'Insights', to: '/insights' },
   { label: 'Contact Us', to: '/contact' },
   { label: 'Request a Quote', to: '/request-quote' },
